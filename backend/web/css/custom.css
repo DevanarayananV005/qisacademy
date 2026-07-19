@@ -1,0 +1,213 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/*
+    Created on : Jun 24, 2018, 8:33:03 PM
+    Author     : manu ko
+*/
+#login {
+    background: url(../img/bg.jpg) no-repeat center center fixed;
+}
+#login .site-login{
+    margin-top: 75px;
+    margin: auto;
+    width: 500px;
+    background: #ffffffe3;
+    -moz-box-shadow: 0px 3px 9px 3px rgba(0, 0, 0, 0.31);
+    -webkit-box-shadow: 0px 3px 9px 3px rgba(0, 0, 0, 0.31);
+    box-shadow: 0px 3px 9px 3px rgba(0, 0, 0, 0.31);
+    padding: 25px;
+    margin-top: 80px;
+}
+#login .site-login .head{
+    text-align: center;
+    margin-bottom: 20px;
+}
+#login .form-control {
+    border-radius: 3px;
+    padding: 22px 10px;
+}
+#login .form-group .btn-primary {
+    width: 100%;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background-color: #e33a3a;
+    border-color: #e33a3a;
+    outline: none;
+    padding: 12px 12px;
+    font-size: 18px;
+    font-weight: 600;
+}
+#login .form-group .btn-primary:hover {
+    background-color: #255d8b;
+    border-color: #255d8b;
+}
+.logo-lg img{
+    width: 51%;
+}
+.skin-blue .main-header .navbar .sidebar-toggle:hover {
+    background-color: #222d32;
+}
+.signout-btn {
+    padding: 13px 18px;
+    background: #222d32;
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+    outline: none;
+}
+.alert-success {
+    border-color: #008d4c;
+    padding: 5px 10px;
+}
+.alert-danger, .alert-error {
+    border-color: #d73925;
+    padding: 5px 10px;
+}
+.alert-dismissable .close, .alert-dismissible .close {
+    right: 0px;
+}
+.form-control {
+    border-radius: 4px;
+}
+.grid-view .action-column{
+    width: 65px;
+}
+.grid-view table th{
+    white-space: nowrap;
+}
+.grid-view .glyphicon{
+    padding: 0px 5px;
+}
+.panel-default>.panel-heading {
+    color: #636161;
+    background-color: #ffffff;
+    border-color: #ddd;
+}
+.panel-title{
+    font-weight: 600;
+}
+.form-group{
+    width: 100%;
+    margin-bottom: 8px !important;
+
+}
+
+.form-group .control-label{
+    width: 100%;
+}
+.form-group .form-control{
+    width: 100%;
+}
+
+.btn-info {
+    background-color: #00c0ef;
+    border-color: #00acd6;
+    width: fit-content;
+    margin-bottom: 30px;
+}
+.btn-success{
+    float: right;
+    width: auto;
+    padding: 7px 20px;
+    text-transform: uppercase;
+    font-size: 15px;
+}
+.skin-blue .main-header .logo {
+    background-color: #ffffff;
+}
+.skin-blue .main-header .logo:hover {
+    background-color: #ffffff;
+}
+.skin-blue .main-header .navbar {
+    background-color: #222d32;
+}
+.gal-img{
+    border: 1px solid #d6d6d6;
+    padding: 12px;
+}
+.gal-img img{
+    width: 150px;
+    height: 75px;
+}
+.gal-img .gal-remove{
+    position: absolute;
+    top: 5px;
+    right: 21px;
+    color: red;
+    cursor: pointer;
+}
+/******************** TAB CSS **********************************/
+#tabs {
+    background: #fafdff;
+}
+#tabs .nav-tabs {
+    border-bottom: 0px solid #0089c9;
+    margin-bottom: 20px;
+}
+#tabs .card1 .nav-tabs>li {
+    width: calc(100%/3);
+}
+#tabs .nav-tabs>li>a {
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    border: 1px solid #65768d;
+    margin-right: 0px;
+    background: #65768d;
+    color: #fff;
+}
+#tabs .nav-tabs>li.active>a {
+    background: #556477;
+    color: #fff;
+    border-color: #556477;
+}
+#tabs .nav-tabs>li>a:hover {
+    background: #9d9fa2;
+    border-color: #9d9fa2;
+}
+#tabs2 {
+    background: #fafdff;
+}
+#tabs2 .nav-tabs {
+    border-bottom: 0px solid #0089c9;
+    margin-bottom: 20px;
+}
+#tabs2 .card1 .nav-tabs>li {
+    width: calc(100%/2);
+}
+#tabs2 .nav-tabs>li>a {
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    border: 1px solid #65768d;
+    margin-right: 0px;
+    background: #65768d;
+    color: #fff;
+}
+#tabs2 .nav-tabs>li.active>a {
+    background: #556477;
+    color: #fff;
+    border-color: #556477;
+}
+#tabs2 .nav-tabs>li>a:hover {
+    background: #9d9fa2;
+    border-color: #9d9fa2;
+}
+
+.skin-blue .main-header .logo{
+    padding: 4px 0;
+}
+.main-header .logo .logo-lg{
+    display: flex;
+    height: 100%;
+    width: 100%;
+}
+.main-header .logo .logo-lg img{
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+}
+
+

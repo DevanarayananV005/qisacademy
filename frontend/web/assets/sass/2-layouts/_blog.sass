@@ -1,0 +1,121 @@
+#blogItems
+    padding-top: 50px
+    padding-bottom: 50px
+    position: relative
+    @media only screen and (min-width: 768px)
+        padding-top: 80px
+        padding-bottom: 80px
+    @media only screen and (min-width: 992px)
+        padding-top: 100px
+        padding-bottom: 100px
+    .blogCard 
+        .bCnt 
+            .bDisc
+                -webkit-line-clamp: 3
+                -webkit-box-orient: vertical
+                overflow: hidden
+                text-overflow: ellipsis
+#blogDetail
+    padding-top: 50px
+    padding-bottom: 50px
+    position: relative
+    @media only screen and (min-width: 768px)
+        padding-top: 80px
+        padding-bottom: 80px
+    @media only screen and (min-width: 992px)
+        padding-top: 100px
+        padding-bottom: 100px
+    .detailsLft
+        width: 100%
+        @media only screen and (min-width: 992px)
+            width: 60%
+        @media only screen and (min-width: 1200px)
+            padding-right: 70px
+            width: 70%
+        .blogCard
+            margin-bottom: 0
+            display: block
+            .bCnt
+                .bTle
+                    
+                    @media only screen and (min-width: 992px)
+                        font-size: 28px
+                .bPostInfo
+                    
+                    margin-bottom: 10px
+                    @media only screen and (min-width: 992px)
+                        margin-bottom: 30px
+            .bImg
+                height: auto
+                @media only screen and (min-width: 576px)
+                    margin-bottom: 20px
+                @media only screen and (min-width: 992px)
+                    height: 340px
+                    margin-bottom: 50px
+    .detailsRgt
+        width: 100%
+        @media only screen and (min-width: 992px)
+            width: 40%
+        @media only screen and (min-width: 1200px)
+            width: 28%
+        .recentRgtSec
+            padding: 15px 20px
+            border-radius: 30px
+            background-color: #f4f5fe
+            @media only screen and (min-width: 992px)
+                padding: 25px 40px
+            .recentwarp
+                @include display
+                .recentItem
+                    padding-top: 15px
+                    padding-bottom: 15px
+                    padding-left: 0
+                    padding-right: 0
+                    border-bottom: 1px solid #e0e0e8
+                    width: 100%
+                    @include display
+                    &:nth-last-child(1)
+                        border-bottom: 0
+                    @media only screen and (min-width: 576px)
+                        width: 50%
+                        padding-left: 10px
+                        padding-right: 10px
+                        border-bottom: 0
+                    @media only screen and (min-width: 768px)
+                        width: 33.333%
+                        border-bottom: 0
+                    @media only screen and (min-width: 992px)
+                        width: 100%
+                        padding-left: 0
+                        padding-right: 0
+                        padding-top: 25px
+                        padding-bottom: 25px
+                        border-bottom: 1px solid #e0e0e8
+                    .itemImg
+                        width: 100%
+                        height: 180px
+                        overflow: hidden
+                        border-radius: 30px
+                        margin-bottom: 20px
+                        img
+                            @include imgFit
+                    .itemCnt
+                        .bTle
+                            color: $black
+                            margin-bottom: 6px
+                            display: block
+                            display: -webkit-box
+                            -webkit-line-clamp: 1
+                            -webkit-box-orient: vertical
+                            overflow: hidden
+                            text-overflow: ellipsis
+                        .bPostInfo
+                            color: $black
+                            margin-bottom: 0
+
+
+
+
+
+
+    

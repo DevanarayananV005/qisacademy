@@ -1,0 +1,902 @@
+.placementPage
+    #stories
+        position: relative
+        padding: 40px 0 20px
+        @media only screen and (min-width:1200px)
+            padding: 60px 0 30px
+        @media only screen and (min-width:1351px)
+            padding: 80px 0 30px
+        @media only screen and (min-width:1551px)
+            padding: 130px 0 75px
+        .mainHead
+            margin-bottom: 20px
+            .mainTitle
+                color: #b64f8e
+            &::after
+                display: none
+        .lftsec
+            @media only screen and (min-width:1200px)
+                padding-left: 35px
+            p
+                @media only screen and (min-width:768px)
+                    max-width: 475px
+        .circles
+            position: absolute
+            content: ''
+            width: 490px
+            height: 490px
+            border-radius: 50%
+            background: rgba(252, 149, 216,0.10)
+            top: -156px
+            left: -198px
+
+        .dot
+            position: absolute
+            content: ''
+            background: url('../images/dot1.png') no-repeat
+            bottom: 0
+            width: 40px
+            height: 40px
+            left: 70px
+            margin: auto
+            bottom: 0px
+            animation: fadeInDownup 5s linear infinite
+            z-index: 1
+            background-size: contain
+            @media only screen and (min-width:992px)
+                width: 70px
+                height: 70px
+        .dot2
+            position: absolute
+            bottom: 75px
+            right: 50px
+            animation: fadeInDownup 5s linear infinite
+        .shape3
+            top: 40px
+            left: 150px
+            bottom: inherit
+            animation: EqIconanim 10s linear infinite
+        .circle11
+            position: absolute
+            right: 75px
+            bottom: 43%
+            top: inherit
+            animation: animationFramesUp 15s linear infinite
+        .row
+            align-items: center
+        .rtsec
+            position: relative
+            .animBx
+                position: absolute
+                width: 140px
+                height: 125px
+                left: -60px
+                top: 0
+                z-index: 10
+                .square
+                    bottom: 0
+                    left: 0
+                    right: 0
+                    margin: auto
+                    background: #a2acf7
+                .square1
+                    top: 0
+                    left: 0
+                    background: #dafce7
+                    right: auto
+                .square2
+                    top: 25px
+                    right: 0
+                    left: auto
+            .shape3
+                bottom: 50px
+                left: 0px
+                z-index: 1
+                width: 70px
+                top: inherit
+                animation: EqIconanim 10s linear infinite
+                @media only screen and (min-width:992px)
+                    width: auto
+                    left: -35px
+            .videoBox
+                width: 100%
+                border-radius: 25px
+                overflow: hidden
+                display: block
+                @media only screen and (min-width:468px)
+                    border-radius: 50px
+                &:hover
+                    transition: all 0.5s
+                    img
+                        transform: scale(1.1)
+                .imgBox
+                    position: relative
+                    width: 100%
+                    height: 100%
+                    overflow: hidden
+                img
+                    @include imgFit
+                    transition: all 0.5s
+                .bgGra
+                    width: 100%
+                    height: 100%
+                    position: absolute
+                    z-index: 1
+                    top: 0
+                    left: 0
+                    background: rgb(247,162,214)
+                    background: linear-gradient(142deg, rgba(247,162,214,1) 0%, rgba(247,162,214,0) 40%, rgba(162,172,247,0) 75%, rgba(162,172,247,0.8) 100%)
+
+                .logoBox
+                    position: absolute
+                    bottom: 0
+                    width: 145px
+                    height: 145px
+                    right: 5px
+                    margin: auto
+                    bottom: -25px
+                    background-size: contain
+                    @media only screen and (min-width:468px)
+                        width: 250px
+                        height: 220px
+                        right: -45px
+                        bottom: -45px
+                    img
+                        transform: none
+                .plyBtn
+                    display: flex
+                    align-items: center
+                    justify-content: center
+                    width: 85px
+                    height: 85px
+                    border-radius: 50%
+                    background-color: rgba(255, 255, 255,0.8)
+                    box-shadow: 0px 3px 7px 0px rgba(0, 0, 0, 0.35)
+                    position: absolute
+                    top: 0
+                    left: 0
+                    bottom: 0
+                    right: 0
+                    margin: auto
+                    animation: slideShow 3s linear infinite
+                    .icon
+                        border-radius: 50%
+                        background-color: rgba(255, 255, 255,0.5)
+                        width: 70px
+                        height: 70px
+                        display: flex
+                        align-items: center
+                        justify-content: center
+                        animation: slideShow 5s linear infinite
+                    svg
+                        width: 30px
+                        height: 30px
+                        fill: #b64f8e
+    #team
+        position: relative
+        padding: 20px 0 40px
+        @media only screen and (min-width: 992px)
+            padding: 30px 0 60px
+        @media only screen and (min-width: 1351px)
+            padding: 75px 0 140px
+        .bgIm
+            position: absolute
+            bottom: 0
+            left: 0
+            width: 100%
+            height: 85%
+            pointer-events: none
+            z-index: -1
+            img
+                @include imgFit
+        .flxBox
+            display: flex
+            flex-wrap: wrap
+            margin: -4px
+            @media only screen and (min-width: 468px)
+                margin: -12px
+            .item
+                width: 100%
+                padding: 4px
+                width: calc(100% / 2)
+                @media only screen and (min-width: 420px)
+                    padding: 12px
+                @media only screen and (min-width: 768px)
+                    width: calc(100% / 3)
+                @media only screen and (min-width: 992px)
+                    width: calc(100% / 4)
+                .teamBox
+                    border-radius: 30px
+                    background-color: rgb(255, 255, 255)
+                    box-shadow: 0px 3px 7px 0px rgba(41, 51, 120, 0.15)
+                    border: 3px solid #ffc201
+                    padding: 10px
+                    width: 100%
+                    height: 100%
+                    @media only screen and (min-width: 992px)
+                        border-radius: 50px
+                    &:hover
+                        .imgBox
+                            img
+                                transform: scale(1.1)
+
+                    .imgBox
+                        border-radius: 30px
+                        width: 100%
+                        overflow: hidden
+                        position: relative
+                        @media only screen and (min-width: 992px)
+                            border-radius: 50px
+                        img
+                            @include imgFit
+                            transition: all 0.5s
+
+                    .info
+                        position: relative
+                        padding: 10px 8px 10px
+                        @media only screen and (min-width: 576px)
+                            padding: 18px 15px 10px
+                        &::after
+                            position: absolute
+                            content: ''
+                            right: 0
+                            top: -30px
+                            border-radius: 27px
+                            background: $white
+                            transform: rotate(45deg)
+                            width: 60px
+                            height: 30px
+                            @media only screen and (min-width: 576px)
+                                width: 110px
+                                height: 50px
+                        .name
+                            color: rgb(35, 31, 32)
+                            font-weight: 700
+                            text-transform: uppercase
+                            font-size: 16px
+                            @media only screen and (min-width: 576px)
+                                font-size: 18px
+                            @media only screen and (min-width: 768px)
+                                font-size: 20px
+                        .post
+                            color: rgb(122, 122, 122)
+                            text-transform: capitalize
+                            font-size: 13px
+                            @media only screen and (min-width: 576px)
+                                font-size: 15px
+                        .partnerBox
+                            width: 50px
+                            margin-left: auto
+                            img
+                                width: 100%
+                                height: 100%
+                                object-fit: contain
+                                @media only screen and (max-width: 576px)
+                                    height: 26px
+    #works
+        position: relative
+        background: #f6f7fe
+        padding: 40px 0
+        @media only screen and (min-width:768px)
+            padding: 65px 0 50px
+        .mainHead
+            .mainTitle
+                text-transform: uppercase
+                @media only screen and (min-width:992px)
+                    font-size: 30px
+            &::after
+                display: none
+    #testimonial
+        position: relative
+        padding: 40px 0
+        @media only screen and (min-width:768px)
+            padding: 60px 0
+        @media only screen and (min-width:1351px)
+            padding: 92px 0
+        .mainHead
+            .mainTitle
+                color: #6a2e98
+        .testimonialSlider
+            .testimonialCard
+                &::before
+                    background: #6a2e98
+                    transition: all 0.5s
+    #process
+        position: relative
+        background: #dcdde1
+        padding: 40px 0
+        @media only screen and (min-width:768px)
+            padding: 60px 0
+        @media only screen and (min-width:1351px)
+            padding: 90px 0 58px
+        .mainHead
+            .mainTitle
+                color: #127fb2
+            &::after
+                display: none
+        .container
+            position: relative
+        .animBx
+            position: absolute
+            width: 140px
+            height: 125px
+            right: 50px
+            top: 50px
+            transform: scale(1, -1)
+            .square
+                bottom: 0
+                left: 0
+                right: 0
+                margin: auto
+            .square1
+                top: 0
+                left: 0
+                right: auto
+            .square2
+                top: 25px
+                right: 0
+                left: auto
+        .processWrap
+            position: relative
+            padding: 0 10px
+            @media only screen and (min-width:576px)
+                padding: 0 20px
+            @media only screen and (min-width:768px)
+                padding: 0 40px
+            @media only screen and (min-width:1351px)
+                padding: 0
+            .start, .end
+                margin-bottom: 50px
+                position: relative
+                @media only screen and (min-width:578px)
+                    margin-bottom: 75px
+                &::after
+                    position: absolute
+                    content: ''
+                    bottom: -35px
+                    margin: auto
+                    left: 0
+                    right: 0
+                    background: url('../images/arrows.png') no-repeat
+                    width: 30px
+                    height: 37px
+
+                .startBox, .EndBox
+                    width: 200px
+                    border: 5px solid rgb(93, 110, 240)
+                    border-radius: 30px
+                    background-color: rgb(255, 255, 255)
+                    display: flex
+                    align-items: center
+                    justify-content: center
+                    margin: 0 auto
+                    text-align: center
+                    font-size: 15px
+                    font-weight: 700
+                    color: $black
+                    height: 55px
+                    position: relative
+                    text-transform: uppercase
+                    @media only screen and (min-width:578px)
+                        font-size: 20px
+                    @media only screen and (min-width:768px)
+                        font-size: 25px
+                        height: 65px
+                    @media only screen and (min-width:1200px)
+                        height: 85px
+                        font-size: 28px
+                    @media only screen and (min-width:1441px)
+                        font-size: 35px
+                    &:before, &::after
+                        position: absolute
+                        content: ''
+                        top: 0
+                        bottom: 0
+                        margin: auto
+                        left: -1px
+                        width: 30px
+                        height: 30px
+                        border-radius: 0 50% 50% 0
+                        background: rgb(93, 110, 240)
+                    &::before
+                        right: -1px
+                        left: inherit
+                        border-radius: 50% 0px 0px 50%
+            .end
+                margin-bottom: 0
+                margin-top: 50px
+                @media only screen and (min-width:768px)
+                    margin-top: 70px
+                @media only screen and (min-width:1200px)
+                    margin-top: 85px
+                &::after
+                    bottom: inherit
+                    top: -45px
+                    width: 26px
+                    background: url('../images/arrows1.png') no-repeat
+                    display: none
+                    @media only screen and (min-width: 578px)
+                        display: block
+                    @media only screen and (min-width:1200px)
+                        top: -60px
+                .EndBox
+                    width: 100%
+                    border: 5px solid #b1379f
+                    padding: 10px 10px
+                    @media only screen and (min-width: 578px)
+                        width: 395px
+                    &:before, &::after
+                        background: #b1379f
+
+            .itemBox
+                position: relative
+                .topLine
+                    position: absolute
+                    content: ''
+                    top: 0
+                    width: calc(50% + 47px)
+                    height: 2px
+                    background: #5d6ef0
+                    left: -47px
+                    padding: 0
+                    @media only screen and (max-width:578px)
+                        display: none
+                    @media only screen and (min-width:1200px)
+                        left: -61px
+                        width: calc(50% + 61px)
+                    &::before, &:after
+                        position: absolute
+                        content: ''
+                        width: 8px
+                        height: 8px
+                        margin: auto
+                        border-radius: 50%
+                        background: #5d6ef0
+                        top: 0
+                        bottom: 0
+                    &::after
+                        right: -8px
+                .bottomLine
+                    position: absolute
+                    content: ''
+                    bottom: 30px
+                    width: calc(75% + 60px)
+                    height: 2px
+                    background: #b356a6
+                    right: -47px
+                    padding: 0
+                    top: 0
+                    margin: auto
+                    @media only screen and (max-width:578px)
+                        display: none
+                    @media only screen and (min-width:768px)
+                        width: calc(50% + 47px)
+                        top: 15px
+                        bottom: 0
+                    @media only screen and (min-width:992px)
+                        top: inherit
+
+                    @media only screen and (min-width:1200px)
+                        right: -61px
+                        width: calc(50% + 61px)
+                    &::before, &:after
+                        position: absolute
+                        content: ''
+                        width: 8px
+                        height: 8px
+                        margin: auto
+                        border-radius: 50%
+                        background: #b356a6
+                        top: 0
+                        bottom: 0
+                    &::after
+                        right: -1px
+                .leftLine
+                    position: absolute
+                    content: ''
+                    width: 2px
+                    height: 25%
+                    background: #5d6ef0
+                    left: -45px
+                    padding: 0
+                    top: 0
+                    @media only screen and (max-width:578px)
+                        display: none
+                    @media only screen and (min-width: 992px)
+                        height: 50%
+                    @media only screen and (min-width:1200px)
+                        left: -59px
+                    &::after
+                        position: absolute
+                        content: ''
+                        bottom: -22px
+                        margin: auto
+                        left: -1px
+                        right: 0
+                        background: url('../images/arrows.png') no-repeat
+                        width: 30px
+                        height: 37px
+                        transform: rotate(-90deg)
+                .rightLine
+                    position: absolute
+                    content: ''
+                    width: 2px
+                    height: calc(25% - 15px)
+                    background: #b356a6
+                    right: -45px
+                    padding: 0
+                    top: 25%
+                    @media only screen and (max-width:578px)
+                        display: none
+                    @media only screen and (min-width:768px)
+                        height: calc(25% + 5px)
+                    @media only screen and (min-width: 992px)
+                        bottom: 0
+                        height: calc(25% - 15px)
+                        top: inherit
+                        height: 50%
+
+                    @media only screen and (min-width:1200px)
+                        right: -59px
+                    &::before
+                        position: absolute
+                        content: ''
+                        width: 8px
+                        height: 8px
+                        margin: auto
+                        border-radius: 50%
+                        background: #b356a6
+                        top: 0
+                        left: -3px
+                        margin: auto
+
+            .flxBox
+                display: flex
+                justify-content: center
+                margin: -25px
+                position: relative
+                flex-wrap: wrap
+                @media only screen and (min-width: 1200px)
+                    margin: -30px
+                >*
+                    padding: 30px 25px
+                    @media only screen and (min-width: 1200px)
+                        padding: 30px
+
+                .item
+                    width: 100%
+                    position: relative
+                    @media only screen and (min-width: 578px)
+                        width: calc(100% / 2)
+                    @media only screen and (min-width: 768px)
+                        width: calc(100% / 3)
+                    @media only screen and (min-width: 992px)
+                        width: calc(100% / 4)
+                    &:nth-child(2)
+                        .processBox
+                            border: 5px solid #88a917
+                            &:before
+                                background: url(../images/arrow2.png) no-repeat
+                                background-size: 30px
+                                @media only screen and (min-width: 1200px)
+                                    background-size: 42px
+
+                            // .ritsec
+                            //     .icon
+                            //         svg
+                            //             fill: #88a917
+                            .line
+                                background: #88a917
+                                &::before, &:after
+                                    background: #88a917
+                    &:nth-child(3)
+                        &::after
+                            position: absolute
+                            content: ""
+                            top: -5px
+                            margin: auto
+                            left: 10px
+                            right: 0
+                            background: url(../images/arrows1.png) no-repeat
+                            width: 35px
+                            height: 35px
+                            background-size: 32px
+                            display: none
+                            @media only screen and (min-width: 578px)
+                                display: block
+                            @media only screen and (min-width: 768px)
+                                display: none
+                        .processBox
+                            border: 5px solid #129aaf
+                            &:before
+                                background: url(../images/arrow3.png) no-repeat
+                                background-size: 30px
+                                @media only screen and (min-width: 1200px)
+                                    background-size: 42px
+
+                            // .ritsec
+                            //     .icon
+                            //         svg
+                            //             fill: #129aaf
+                            .line
+                                background: #129aaf
+                                &::before, &:after
+                                    background: #129aaf
+                    &:nth-child(4)
+                        &::after
+                            position: absolute
+                            content: ""
+                            top: -5px
+                            margin: auto
+                            left: 10px
+                            right: 0
+                            background: url(../images/arrows1.png) no-repeat
+                            width: 35px
+                            height: 35px
+                            display: none
+                            background-size: 32px
+                            @media only screen and (min-width: 768px)
+                                display: block
+                            @media only screen and (min-width: 992px)
+                                display: none
+                        .processBox
+                            border: 5px solid #12b27f
+                            &:before
+                                background: url(../images/arrow4.png) no-repeat
+                                background-size: 30px
+                                @media only screen and (min-width: 1200px)
+                                    background-size: 42px
+
+                            // .ritsec
+                            //     .icon
+                            //         svg
+                            //             fill: #12b27f
+                            .line
+                                background: #12b27f
+                                &::before, &:after
+                                    background: #12b27f
+
+                    .processBox
+                        border: 5px solid rgb(56, 107, 190)
+                        display: flex
+                        align-items: center
+                        padding: 75px 10px 15px
+                        border-radius: 25px
+                        background: $white
+                        width: 100%
+                        height: 100%
+                        position: relative
+                        z-index: 0
+                        flex-wrap: wrap
+                        @media only screen and (min-width:1200px)
+                            padding: 15px 12px 15px 0
+                        @media only screen and (min-width:1551px)
+                            padding: 30px 12px 30px 0
+                        &::after
+                            content: ""
+                            position: absolute
+                            height: 100%
+                            top: 0
+                            left: 0
+                            background: #fff
+                            width: 100%
+                            border-radius: 25px
+                            z-index: -1
+                        .shadowBx
+                            position: absolute
+                            z-index: -10
+                            border-radius: 25px
+                            overflow: hidden
+                            opacity: .25
+                            width: 125%
+                            top: 0
+                            height: 129%
+                            img
+                                height: 100%
+                                width: 100%
+                        .line
+                            position: absolute
+                            content: ''
+                            left: 0px
+                            top: -15px
+                            right: 0
+                            width: 0px
+                            height: 2px
+                            margin: auto
+                            background: rgb(56, 107, 190)
+                            transition: all 0.5s
+                            @media only screen and (min-width:578px)
+                                left: -15px
+                                top: 0
+                                bottom: 0
+                                width: 2px
+                                height: 0px
+                                right: inherit
+                            &::before, &:after
+                                position: absolute
+                                content: ''
+                                width: 0px
+                                height: 0px
+                                margin: auto
+                                left: 0px
+                                border-radius: 50%
+                                background: rgb(56, 107, 190)
+                                top: 0
+                                bottom: 0
+                                @media only screen and (min-width:578px)
+                                    left: -3px
+                                    right: 0
+                                    top: initial
+                                    bottom: initial
+
+                            &::after
+                                right: 0
+                                left: initial
+
+                                @media only screen and (min-width:578px)
+                                    bottom: 0
+                                    left: -3px
+
+                        &:before
+                            position: absolute
+                            content: ''
+                            right: 0px
+                            bottom: -75px
+                            background: url(../images/arrow1.png) no-repeat
+                            margin: auto
+                            width: 30px
+                            height: 90px
+                            background-size: 30px
+                            left: 0px
+                            transform: rotate(90deg)
+                            transition: all 1s
+                            width: 0px
+                            @media only screen and (min-width:578px)
+                                bottom: 0
+                                transform: none
+                                left: inherit
+                                right: 0px
+                                top: 0
+                            @media only screen and (min-width: 1200px)
+                                height: 125px
+                                background-size: 42px
+                                right: 0px
+
+                        .leftSec
+                            width: 65px
+                            position: relative
+                            left: 0px
+                            @media only screen and (max-width:1200px)
+                                position: absolute
+                                top: 0
+                                right: 0
+                                left: 0
+                                margin: auto
+                            .step
+                                background: rgb(255, 255, 255)
+                                padding: 10px 15px
+                                border-radius: 0 0 50px 50px
+                                transition: all 0.7s
+                                // box-shadow: inset -3.782px 1.302px 13px 0px rgba(0, 0, 0, 0.25) 
+                                @media only screen and (min-width:1200px)
+                                    padding: 18px 15px 18px 10px
+                                    border-radius: 0 50px 50px 0
+
+                                .Txt
+                                    text-transform: uppercase
+                                    color: $black
+                                    font-weight: 700
+                                    line-height: 22px
+                                    font-size: 12px
+                                    text-align: center
+                                    @media only screen and (min-width:1200px)
+                                        line-height: 24px
+                                        font-size: 14px
+
+                                    span
+                                        font-size: 22px
+                                        @media only screen and (min-width:1200px)
+                                            font-size: 30px
+                        .ritsec
+                            text-align: center
+                            width: 100%
+                            @media only screen and (min-width: 1200px)
+                                width: calc(100% - 65px)
+                            .icon
+                                margin-bottom: 20px
+                                svg
+                                    width: 45px
+                                    height: 45px
+                                    stroke: rgb(0, 0, 0)
+                                    @media only screen and (min-width:1200px)
+                                        width: 61px
+                                        height: 61px
+
+                            .mainTxt
+                                font-size: 17px
+                                color: rgb(40, 40, 40)
+                                font-weight: 700
+                                margin-bottom: 15px
+                            .subT
+                                font-size: 12px
+                                color: #555555
+                                margin-bottom: 0
+
+                .active
+                    .processBox
+                        .leftSec
+                            .step
+                                box-shadow: inset -3.782px 1.302px 13px 0px rgba(0, 0, 0, 0.25)
+                                .Txt
+                                    text-transform: uppercase
+                                    color: $black
+                    &:nth-child(1)
+                        .processBox
+                            .leftSec
+                                .step
+                                    background: rgb(56, 107, 190)
+                                    .Txt
+                                        color: $white
+                            .ritsec
+                                .icon
+                                    svg
+                                        stroke: rgb(56, 107, 190)
+                                        animation: flip 0.5s linear
+
+                    &:nth-child(2)
+                        .processBox
+                            .leftSec
+                                .step
+                                    background: #88a917
+                                    .Txt
+                                        color: $white
+                            .ritsec
+                                .icon
+                                    svg
+                                        fill: #88a917
+                                        animation: flip 0.5s linear
+                    &:nth-child(3)
+                        .processBox
+                            .leftSec
+                                .step
+                                    background: #129aaf
+                                    .Txt
+                                        color: $white
+                            .ritsec
+                                .icon
+                                    svg
+                                        fill: #129aaf
+                                        animation: flip 0.5s linear
+                    &:nth-child(4)
+                        .processBox
+                            .leftSec
+                                .step
+                                    background: #12b27f
+                                    .Txt
+                                        color: $white
+                            .ritsec
+                                .icon
+                                    svg
+                                        fill: #12b27f
+                                        animation: flip 0.5s linear
+
+                    .processBox
+                        .line
+                            width: 90px
+                            @media only screen and (min-width:578px)
+                                height: 90px
+                                width: 2px
+                            @media only screen and (min-width: 1200px)
+                                height: 125px
+                            &::before, &:after
+                                width: 8px
+                                height: 8px
+                        &:before
+                            width: 30px
+                            height: 90px
+                            @media only screen and (min-width:578px)
+                                right: -40px
+                            @media only screen and (min-width: 1200px)
+                                width: 42px
+                                right: -50px
+                                height: 125px

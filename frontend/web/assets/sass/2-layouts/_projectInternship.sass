@@ -1,0 +1,406 @@
+#expertise
+    background-color: #e9e9e9
+    position: relative
+    margin-top: 30px
+    padding: 40px 0
+    @media only screen and (min-width: 768px)
+        padding: 50px 0 60px
+    @media only screen and (min-width: 992px)
+        padding: 60px 0 70px
+    .mainHead
+        margin-bottom: 30px
+        .mainTitle
+            text-transform: uppercase
+            color: $black
+        &::after
+            display: none
+    #expertiseCarousel
+        display: flex
+        flex-wrap: wrap
+        // .owl-item
+        .item
+            // padding: 10px
+            padding: 5px
+            width: 100%
+            @media only screen and ( min-width: 468px )
+                width: calc( 100% / 2 )
+            @media only screen and ( min-width: 768px )
+                padding: 10px
+                width: calc( 100% / 3 )
+            &:nth-child(1)
+                .expertiseCard
+                    .bIcon
+                        background-color: #d1fdfe
+                        svg
+                            fill: #059b9f
+            &:nth-child(2)
+                .expertiseCard
+                    .bIcon
+                        background-color: #cbd8ff
+                        svg
+                            fill: #1e4fdb
+            &:nth-child(3)
+                .expertiseCard
+                    .bIcon
+                        background-color: #fff0c6
+                        svg
+                            fill: #cc990e
+            &:nth-child(4)
+                .expertiseCard
+                    .bIcon
+                        background-color: #ffc9c9
+                        svg
+                            fill: #e03233
+            &:nth-child(5)
+                .expertiseCard
+                    .bIcon
+                        background-color: #c9ffc5
+                        svg
+                            fill: #28a71f
+            &:nth-child(6)
+                .expertiseCard
+                    .bIcon
+                        background-color: #c8e6ff
+                        svg
+                            fill: #025da9
+            .expertiseCard
+                background-color: $white
+                border-radius: 10px
+                // padding: 30px 15px 18px
+                flex-direction: row
+                position: relative
+                z-index: 1
+                overflow: hidden
+                // min-height: 140px
+                -webkit-box-shadow: 0px 6px 10px 0px rgba(0,0,0,0.15)
+                -moz-box-shadow: 0px 6px 10px 0px rgba(0,0,0,0.15)
+                box-shadow: 0px 6px 10px 0px rgba(0,0,0,0.15)
+                -webkit-transition: all 0.4s ease
+                -moz-transition: all 0.4s ease
+                -ms-transition: all 0.4s ease
+                -o-transition: all 0.4s ease
+                transition: all 0.4s ease
+                display: flex
+                align-items: center
+                flex-wrap: wrap
+                justify-content: start
+                padding: 5px
+                // @media only screen and (min-width: 576px)
+                //     min-height: 160px
+                @media only screen and (min-width: 768px)
+                    padding: 10px
+                // @media only screen and (min-width: 992px)
+                //     min-height: 215px
+                .bgOp
+                    position: absolute
+                    pointer-events: none
+                    left: 0
+                    top: 0
+                    height: 100%
+                    width: 100%
+                    background: #05a2c4
+                    transform: rotate3d(1, 0, 0, 90deg)
+                    z-index: -1
+                &.in-top
+                    .bgOp
+                        transform-origin: 50% 0%
+                        -webkit-animation: in-top 300ms ease 0ms 1 forwards
+                        animation: in-top 300ms ease 0ms 1 forwards
+
+                &.in-right
+                    .bgOp
+                        transform-origin: 100% 0%
+                        -webkit-animation: in-right 300ms ease 0ms 1 forwards
+                        animation: in-right 300ms ease 0ms 1 forwards
+
+                &.in-bottom
+                    .bgOp
+                        transform-origin: 50% 100%
+                        -webkit-animation: in-bottom 300ms ease 0ms 1 forwards
+                        animation: in-bottom 300ms ease 0ms 1 forwards
+
+                &.in-left
+                    .bgOp
+                        transform-origin: 0% 0%
+                        -webkit-animation: in-left 300ms ease 0ms 1 forwards
+                        animation: in-left 300ms ease 0ms 1 forwards
+
+                &.out-top
+                    .bgOp
+                        transform-origin: 50% 0%
+                        -webkit-animation: out-top 300ms ease 0ms 1 forwards
+                        animation: out-top 300ms ease 0ms 1 forwards
+
+                &.out-right
+                    .bgOp
+                        transform-origin: 100% 50%
+                        -webkit-animation: out-right 300ms ease 0ms 1 forwards
+                        animation: out-right 300ms ease 0ms 1 forwards
+
+                &.out-bottom
+                    .bgOp
+                        transform-origin: 50% 100%
+                        -webkit-animation: out-bottom 300ms ease 0ms 1 forwards
+                        animation: out-bottom 300ms ease 0ms 1 forwards
+
+                &.out-left
+                    .bgOp
+                        transform-origin: 0% 0%
+                        -webkit-animation: out-left 300ms ease 0ms 1 forwards
+                        animation: out-left 300ms ease 0ms 1 forwards
+                &:hover
+                    background: #05a2c4
+                    box-shadow: none
+                    .bIcon
+                        background-color: $white
+                    .bCnt
+                        .mTle
+                            color: $white
+                        .subTle
+                            color: $white
+                .bIcon
+                    width: 60px
+                    height: 60px
+                    background-color: #d1fdfe
+                    border-radius: 10px
+                    // margin-bottom: 15px
+                    pointer-events: none
+                    -webkit-transition: all 0.4s ease
+                    -moz-transition: all 0.4s ease
+                    -ms-transition: all 0.4s ease
+                    -o-transition: all 0.4s ease
+                    transition: all 0.4s ease
+                    @include center
+                    @media only screen and (min-width: 576px)
+                        width: 80px
+                        height: 80px
+                    @media only screen and (min-width: 992px)
+                        width: 90px
+                        height: 90px
+                        // margin-bottom: 20px
+                    svg
+                        width: 35px
+                        height: 35px
+                        fill: #059b9f
+                        -webkit-transition: all 0.4s ease
+                        -moz-transition: all 0.4s ease
+                        -ms-transition: all 0.4s ease
+                        -o-transition: all 0.4s ease
+                        transition: all 0.4s ease
+                        @media only screen and (min-width: 992px)
+                            width: 55px
+                            height: 55px
+                    img
+                        object-fit: contain
+                        width: 35px
+                        height: 35px
+                        @media only screen and (min-width: 992px)
+                            width: 55px
+                            height: 55px
+                .bCnt
+                    text-align: center
+                    pointer-events: none
+                    padding-left: 15px
+                    .mTle
+                        line-height: 1.1
+                        color: $black
+                        margin-bottom: 0
+                        -webkit-transition: all 0.4s ease
+                        -moz-transition: all 0.4s ease
+                        -ms-transition: all 0.4s ease
+                        -o-transition: all 0.4s ease
+                        transition: all 0.4s ease
+                    .subTle
+                        line-height: 1.2
+                        color: $black
+                        margin-bottom: 0
+                        text-transform: capitalize
+                        -webkit-transition: all 0.4s ease
+                        -moz-transition: all 0.4s ease
+                        -ms-transition: all 0.4s ease
+                        -o-transition: all 0.4s ease
+                        transition: all 0.4s ease
+#expertiseBttm
+    padding-top: 20px
+    padding-bottom: 20px
+    position: relative
+    @media only screen and (min-width: 768px)
+        padding-top: 50px
+        padding-bottom: 50px
+    @media only screen and (min-width: 992px)
+        padding-top: 50px
+        padding-bottom: 50px
+    .bgShape
+        height: 90px
+        width: 70px
+        @media only screen and (min-width: 992px)
+            height: 130px
+            width: 115px
+        .elementSquare
+            animation: aniInHoriz 30s linear infinite
+            @media only screen and (max-width: 992px)
+                width: 25px
+                height: 25px
+                border-radius: 8px
+            &.lg
+                top: 0
+                left: 0
+            &.sm
+                bottom: 0
+                right: 0
+        .bgGra
+            transform: translate(-37%, -75%)
+        &:nth-child(1)
+            top: 0
+            right: auto
+            left: 0
+        &:nth-child(2)
+            top: 25%
+            right: 0
+            left: auto
+        &:nth-child(3)
+            top: 50%
+            transform: scale(-1)
+            right: auto
+            left: 0
+        &:nth-child(4)
+            top: auto
+            bottom: 0
+            transform: scale(1)
+            right: 0
+            left: auto
+    .flxBox
+        margin-left: -15px
+        margin-right: -15px
+        @include display
+        .item
+            width: 100%
+            padding: 15px 15px 0 15px
+            @media only screen and (min-width: 680px)
+                padding: 15px
+            .courseFullCard
+                padding-top: 20px
+                padding-bottom: 0
+                -webkit-transition: all 0.4s ease
+                -moz-transition: all 0.4s ease
+                -ms-transition: all 0.4s ease
+                -o-transition: all 0.4s ease
+                transition: all 0.4s ease
+                @include display
+                @media only screen and (min-width: 680px)
+                    padding-bottom: 20px
+                @media only screen and (min-width: 992px)
+                    padding-top: 20px
+                    padding-bottom: 20px
+                @media only screen and (min-width: 1200px)
+                    padding-top: 50px
+                    padding-bottom: 50px
+                .lft
+                    width: 100%
+                    padding-right: 0
+                    margin-bottom: 20px
+                    @media only screen and (min-width: 680px)
+                        width: 45%
+                        padding-right: 40px
+                        margin-bottom: 0
+                    @media only screen and (min-width: 1200px)
+                        padding-right: 77px
+                    .bImg
+                        width: 100%
+                        max-width: 100%
+                        height: 180px
+                        position: relative
+                        @media only screen and (min-width: 576px)
+                            height: 220px
+                        @media only screen and (min-width: 680px)
+                            height: 386px
+                        &::after
+                            position: absolute
+                            content: ""
+                            background: url("../images/dot.png") no-repeat
+                            bottom: 0
+                            right: 165px
+                            width: 40px
+                            height: 40px
+                            right: 0
+                            left: 70px
+                            margin: auto
+                            bottom: -35px
+                            animation: fadeInDownup 5s linear infinite
+                            z-index: 1
+                            background-size: contain
+                            @media only screen and (min-width: 992px)
+                                width: 70px
+                                height: 70px
+                        .shape3
+                            z-index: 1
+                            left: -80px
+                            @media only screen and (max-width: 992px)
+                                bottom: 50px
+                                left: -40px
+                                width: 70px
+
+                        .bImgWrap
+                            width: 100%
+                            height: 100%
+                            border-radius: 25px
+                            overflow: hidden
+                            position: relative
+                            .bgGra
+                                width: 100%
+                                height: 100%
+                                position: absolute
+                                z-index: 1
+                                top: 0
+                                left: 0
+                                background: rgb(247, 162, 214)
+                                background: linear-gradient(142deg, rgb(247, 162, 214) 0%, rgba(247, 162, 214, 0) 40%, rgba(162, 172, 247, 0) 75%, rgba(162, 172, 247, 0.8) 100%)
+                            img
+                                @include imgFit
+                .rgt
+                    width: 100%
+                    @media only screen and (min-width: 680px)
+                        width: 55%
+                    .bCnt
+                        width: 100%
+                        .bTle
+                            color: $black
+                            text-transform: capitalize
+                            font-weight: 700
+                            margin-bottom: 10px
+                            @media only screen and (min-width: 992px)
+                                font-size: 30px
+                                margin-bottom: 20px
+                        .bDisc
+                            color: $text2
+                            margin-bottom: 10px
+                            @media only screen and (min-width: 1200px)
+                                margin-bottom: 25px
+                        .bUlWrap
+                            @include display
+                            li
+                                font-size: 14px
+                                font-weight: 400
+                                width: 100%
+                                position: relative
+                                padding-left: 20px
+                                margin-bottom: 5px
+                                @media only screen and (min-width: 576px)
+                                    width: 50%
+                                @media only screen and (min-width: 768px)
+                                    font-size: 15px
+                                    line-height: 22px
+                                @media only screen and (min-width: 992px)
+                                    padding-left: 35px
+                                    margin-bottom: 10px
+                                @media only screen and (min-width: 1200px)
+                                    font-size: 16px
+                                    // line-height: 26px
+                                &::after
+                                    content: ""
+                                    width: 8px
+                                    height: 9px
+                                    background: url(../images/ulArrow.png) no-repeat center
+                                    position: absolute
+                                    left: 0
+                                    top: 6px

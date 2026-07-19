@@ -1,0 +1,660 @@
+.productPage
+    overflow: visible !important
+    #products
+        position: relative
+        padding: 50px 0 
+        background: #F2F2F2
+        @media only screen and (min-width: 568px) 
+            padding: 60px 0
+        @media only screen and (min-width: 992px) 
+            padding: 70px 0
+        @media only screen and (min-width: 1551px) 
+            padding: 115px 0 75px
+        .FilterHeaderTab            
+            width: 100%
+            padding: 10px 0
+            display: grid
+            grid-template-columns: repeat(2,1fr)
+            position: sticky 
+            position: -webkit-sticky
+            top: 0
+            z-index: 3
+            margin: -0.5px
+            margin-bottom: 15px
+
+            @media only screen and (min-width: 992px) 
+                display: none
+            @media only screen and (max-width: 992px)
+                padding: 5px 0
+                position: sticky
+                bottom: 0
+            >*
+                padding: 0.5px
+            button
+                font-size: 12px
+                text-transform: uppercase
+                font-weight: 600
+                padding: 5px
+                display: flex
+                align-items: center
+                justify-content: center
+                color: #fff
+                position: relative
+                background: transparent
+                border: none
+                outline: none
+                box-shadow: none !important
+                height: 35px
+                background: $basecolor2
+                width: 100%
+                border-radius: 0 
+                svg
+                    width: 15px
+                    height: 15px
+                    fill: $white
+                    margin: 0 10px 
+        .flxBox
+            display: flex
+            flex-wrap: wrap
+            position: relative
+
+            .lftSec
+                @media only screen and (min-width: 992px)
+                    width: 300px 
+                    position: sticky
+                    top: 0
+                    height: 100%
+                @media only screen and (min-width: 1200px)
+                    width: 320px 
+                @media only screen and (min-width: 1441px)
+                    width: 384px 
+                #filterAccodionModal
+                    z-index: 999999
+                    @media only screen and (min-width: 992px)
+                        padding-right: 0
+                        position: relative
+                        border: none
+                        opacity: 1
+                        z-index: 2
+                        display: block 
+                        &::-webkit-scrollbar
+                            width: 0
+                    .modal-dialog
+                        max-width: none
+                        margin: 0
+                        -webkit-transform: translate(0,0px)
+                        transform: translate(0,0px)
+                        height: 100%
+                        @media only screen and (max-width: 992px)
+                            background: #fff
+                    .modal-content
+                        border: none
+                        background: none
+                        height: 100%
+                        @media only screen and (max-width: 992px)
+                            height: 100vh
+                            border-radius: 0px
+                    .ModalHeader
+                        display: flex
+                        align-items: center
+                        justify-content: space-between
+                        position: relative
+                        border-bottom: 1px solid rgba(255, 255, 255, .30)
+                        background: #000
+                        @media only screen and (max-width: 992px)
+                            padding: 15px
+                        @media only screen and (min-width: 992px)
+                            display: none
+                            background: transparent
+                            padding: 45px 0 23px
+                        svg
+                            width: 15px
+                            height: 15px
+                            fill: $basecolor
+                            margin-right: 10px
+                        .title
+                            color: #fff
+                            font-weight: 600
+                            font-size: 16px
+                            text-transform: uppercase
+                            display: flex
+                            align-items: center
+                            @media only screen and (min-width: 1441px)
+                                font-size: 18px
+                            .icon
+                                width: 19px
+                                height: 14px
+                                margin: 0 13px
+                                span
+                                    height: 3px
+                                    display: block
+                                    background: $white
+                                    opacity: 1
+                                    -webkit-transition: all 0.3s ease
+                                    -moz-transition: all 0.3s ease
+                                    -ms-transition: all 0.3s ease
+                                    -o-transition: all 0.3s ease
+                                    transition: all 0.3s ease
+                                    position: relative
+
+                                    &:nth-child(1)
+                                        width: 100%
+
+                                    &:nth-child(2)
+                                        width: 65%
+
+                                    &:nth-child(3)
+                                        width: 100%
+
+                                    ~ span
+                                        margin-top: 3px
+                        .clear
+                            background: transparent
+                            border: none
+                            outline: none
+                            box-shadow: none
+                            font-size: 13px
+                            color: #fff
+                            font-weight: 600
+                        .close
+                            border-radius: 0px
+                            border: none
+                            outline: none
+                            box-shadow: none
+                            font-size: 23px
+                            padding: 0
+                            width: 45px
+                            position: absolute
+                            right: 0
+                            color: #fff
+                            height: 100%
+                            top: 0
+                            display: flex
+                            align-items: center
+                            justify-content: center
+                            background: $basecolor
+                            @media only screen and (min-width: 992px)
+                                display: none
+
+                    .modal-body
+                        padding: 0px 15px 15px
+                        @media only screen and (max-width: 992px)
+                            background: #ffff
+                            height: calc(100vh - 100px)
+                            overflow-y: scroll
+                        @media only screen and (min-width: 992px)
+                            padding: 0px
+                    .modal-footer
+                        padding: 0
+                        background: rgb(232, 235, 240)
+                        @media only screen and (min-width: 992px)
+                            display: none
+                            border: none
+                        .btn
+                            background: $basecolor
+                            border-radius: 0px
+                            border: none
+                            outline: none
+                            box-shadow: none
+                            font-size: 14px
+                            color: #fff
+                            text-transform: uppercase
+                            width: 50%
+                            margin: 0
+                            height: 40px
+                            &.clear
+                                color: $white
+                                background: $basecolor2
+
+                
+                #filterAccodion
+                    border: none
+                    border-radius: 0 
+
+                    .accordion-item
+                        background: none 
+                        background: #fff
+                        margin-bottom: 27px
+                        border: none
+                        border-radius: 0
+                        &:first-child
+                        .accordion-header
+                            button
+                                &[aria-expanded="true"]
+                                    border-bottom: 1px solid #e5e5e5
+                                    margin-bottom: 30px
+                        .accordion-header
+                            margin: 0px
+                            display: flex
+                            align-items: center
+                            padding: 0
+
+                            button
+                                margin: 0px
+                                outline: none
+                                border: none
+                                box-shadow: none
+                                text-decoration: none
+                                width: 100%
+                                display: block
+                                text-align: left
+                                position: relative
+                                padding: 0
+                                display: flex
+                                align-items: center
+                                justify-content: space-between
+                                font-size: 14px
+                                padding: 18px 0px
+                                color: #000
+                                font-weight: 500
+                                text-transform: capitalize
+                                background: $white
+                                border-radius: 0
+                                @media only screen and (min-width: 992px) 
+                                    font-size: 16px
+                                    padding: 18px 34px
+                                    pointer-events: none
+                                @media only screen and (min-width: 1441px)
+                                    font-size: 20px
+                                &::after 
+                                    display: none
+                        &:first-of-type
+                            .accordion-header
+                                @media only screen and (max-width: 992px)
+                                    border: none
+
+                        .accordion-body 
+                            padding: 0  
+                            @media only screen and (min-width: 992px)
+                                padding: 0 25px 15px
+                                border: none
+                    
+                            ul
+                                li
+                                    display: flex
+                                    align-items: center
+                                    position: relative
+                                    margin-bottom: 10px
+                                    @media only screen and (min-width: 992px)
+                                        margin-bottom: 20px
+                                    input[type=checkbox], input[type=radio]
+                                        width: 15px !important
+                                        height: 15px !important
+                                        position: relative
+                                        z-index: 1
+                                        outline: none
+                                        visibility: hidden
+                                        border-radius: 1px
+                                        @media only screen and (max-width: 576px)
+                                            margin-top: 5px
+                                        &::before
+                                            content: ""
+                                            cursor: pointer
+                                            position: absolute
+                                            left: 0px
+                                            top: 0px
+                                            display: inline-block
+                                            background-color: white
+                                            width: 15px
+                                            visibility: visible
+                                            height: 15px
+                                            border: solid 1px #BEBEBE
+                                            border-radius: 2px 
+                                        &::after
+                                            content: ""
+                                            visibility: visible
+                                            background: url('../images/checkmark.png') no-repeat center
+                                            display: inline-block
+                                            cursor: pointer
+                                            width: 8px
+                                            height: 6px
+                                            background-size: contain !important
+                                            position: absolute
+                                            background-size: 10px
+                                            left: 0
+                                            right: 0
+                                            top: 0
+                                            bottom: 0
+                                            margin: auto
+                                            opacity: 0
+                                            visibility: hidden
+                                            transition: ease-in-out all 0.3s
+                                        &:checked
+                                            &::before
+                                                border: solid 1px $basecolor2
+                                                background: $basecolor2
+                                            &::after
+                                                opacity: 1
+                                                visibility: visible 
+                                    label
+                                        padding: 0 15px
+                                        margin: 0
+                                        font-size: 16px
+                                        color: #010101
+                                        font-weight: 400
+                                        line-height: 20px
+                                        display: flex
+                                        align-items: center
+                                        cursor: pointer
+            .rtSec
+                @media only screen and (min-width: 992px)
+                    padding-left: 20px
+                    width: calc(100% - 300px )
+                @media only screen and (min-width: 1200px)
+                    width: calc(100% - 320px )
+                @media only screen and (min-width: 1441px)
+                    width: calc(100% - 384px )
+                    padding-left: 40px
+                .topHeader
+                    display: flex
+                    align-items: center
+                    justify-content: space-between
+                    margin-bottom: 25px
+                    .proInfo  
+                        font-size: 12px
+                        font-weight: 300
+                        color: #828282
+                        @media only screen and (min-width: 992px)
+                            margin-right: 28px 
+                    .SortBy 
+                        display: none
+                        align-items: center
+                        font-weight: 400
+                        background: #fff  
+                        position: relative
+                        height: 39px 
+                        min-width: 242px
+                        padding-left: 20px
+                        @media only screen and (min-width: 992px)
+                            z-index: 2
+                            display: flex
+                        .label
+                            color: #000
+                            font-size: 13px
+                            font-weight: 300
+                            border-right: 1px solid #DFDFDF 
+                            width: 65px
+                        .CustomeSelect
+                            width: calc(100% - 65px)
+                            padding: 0 21px
+                            .SelectItems
+                                top: calc(100% - -10px)
+                                background: $white
+                                >*
+                                    padding: 5px 20px
+                .rowBox
+                    display: flex
+                    flex-wrap: wrap
+                    margin: -10px
+                    @media only screen and (min-width: 1441px)
+                        margin: -20px
+                    >*
+                        padding: 10px 
+                        width: 100%
+                        @media only screen and (min-width: 568px)
+                            width: calc(100% / 2)
+                        @media only screen and (min-width: 768px)
+                            width: calc(100% / 3)
+                        @media only screen and (min-width: 1441px)
+                            padding: 20px
+
+
+    #productDetail
+        position: relative
+        padding: 60px 0 30px
+        background: #F2F2F2  
+        @media only screen and (min-width: 992px) 
+            padding: 75px 0
+        @media only screen and (min-width: 1551px) 
+            padding: 117px 0 115px
+
+        .proSlideSecCol 
+            @media only screen and (max-width: 992px)
+                width: 100% 
+            @media only screen and (min-width: 992px)
+                padding-right: 30px 
+            @media only screen and (min-width: 1551px)
+                padding-right: 79px
+        .proSlideSec
+            position: relative
+            @media only screen and (min-width: 768px)
+                height: 100%
+                .slick-list, .slick-track
+                    height: 100%
+            @media only screen and (min-width: 992px)
+                display: -ms-flexbox
+                display: flex
+                -ms-flex-wrap: wrap
+                flex-wrap: wrap 
+             
+            &.DeskSlide
+                @media only screen and (max-width: 768px)
+                    display: none
+            &.MobSlide
+                @media only screen and (min-width: 768px)
+                    display: none
+                a
+                    display: block
+                .ThumbSlide
+                    .slick-current
+                        .item
+                            border: 1px solid rgb(238, 159, 3) !important
+            .mainSlide
+                order: 0
+                width: 100%
+                height: calc(100% - 175px)
+                @media only screen and (min-width: 992px)
+                    height: 100%
+                    width: calc(100% - 150px)
+                    padding-right: 15px
+                @media only screen and (min-width:1351px) 
+                    width: calc(100% - 180px) 
+                @media (max-width: 991px) and (min-width: 468px)
+                    padding-bottom: 5px
+                @media only screen and (max-width: 467px)
+                    padding-bottom: 5px
+                a
+                    display: flex
+                    align-items: center
+                    justify-content: center
+                    height: 420px
+                    overflow: hidden
+                    background: $white 
+                    @media only screen and (min-width: 568px)
+                        height: 550px
+                    @media only screen and (min-width: 992px)
+                        height: 645px
+                    
+                    picture
+                        width: 100%
+                        height: 100%
+                    img
+                        object-fit: contain
+                        width: 100%
+                        height: 306px
+                        @media only screen and ( max-width: 576px )
+                            height: 420px 
+
+                figure
+                    height: 100% 
+                    @media only screen and (min-width: 768px)
+                        height: 100% 
+                    img
+                        object-fit: contain
+                        height: 100%
+                    div
+                        &:not(.mz-lens)
+                            display: none !important
+            .thumbSlide, .carousel-indicators
+                order: 1
+                margin: 0 -2.5px 
+                background: $white
+
+                @media only screen and (min-width: 992px)
+                    height: 645px
+                    margin: 0px
+                    width: 150px
+                    padding: 20px
+                @media only screen and (min-width:1351px) 
+                    width: 180px
+                .slick-track
+                    display: block !important
+                .slick-slide
+                    height: auto !important
+                .item
+                    margin: 3px
+                    border: 1px solid transparent
+                    @media only screen and (min-width: 992px)
+                        margin: 0px
+                        width: 100%
+                        margin-bottom: 15px
+                        padding: 0 15px
+                    @media only screen and (max-width: 768px)
+                        border: 1px solid #d8dbe6
+                    &.slick-current
+                        border: 1px solid #002375
+                        border-radius: 7px
+                a
+                    display: flex
+                    align-items: center
+                    justify-content: center
+                    overflow: hidden
+                    width: 100%
+                    height: 40px
+                    @media only screen and (min-width: 468px)
+                        height: 75px
+                    @media only screen and (min-width: 768px)
+                        height: 140px
+                    img
+                        width: 100% 
+                        height: 100%
+                        object-fit: contain
+
+        .inFoSec 
+            @media only screen and (max-width: 992px)
+                width: 100% 
+            .proTitle            
+                font-size: 24px
+                font-weight: 500
+                color: $black
+                margin-bottom: 10px 
+                @media only screen and (min-width: 992px)
+                    font-size: 26px
+                @media only screen and (min-width: 1200px)
+                    font-size: 28px
+                @media only screen and (min-width: 1551px)
+                    font-size: 35px
+                    margin-bottom: 20px 
+
+            p
+                font-size: 15px
+                font-weight: 400
+                line-height: 22px
+                @media only screen and (min-width: 1551px)
+                    font-size: 16px
+                    line-height: 25px
+            .QntRow
+                display: flex
+                align-items: center 
+                margin-bottom: 30px 
+                .cmnTxt
+                    margin-bottom: 0
+                    max-width: 110px
+                .quantity  
+                    height: 43px
+                    display: flex
+                    align-items: center
+                    justify-content: space-between
+                    padding: 0 15px
+                    @media only screen and (min-width: 992px)
+                        height: 41px
+                    @media only screen and (min-width: 468px)
+                        height: 48px  
+                    input[type="button"]
+                        background: $white
+                        border: none
+                        outline: none 
+                        box-shadow: none 
+                        border-radius: 0px
+                        font-size: 20px
+                        width: 25px
+                        height: 25px
+                        border-radius: 50%
+                        font-weight: 500
+                        color: $black  
+                        line-height: 20px
+                        @media only screen and (min-width: 1351px) 
+                            font-size: 25px
+                            line-height: 25px
+                    input[type="number"]
+                        background: $white
+                        border: none
+                        text-align: center
+                        color: $black
+                        outline: none
+                        box-shadow: none
+                        font-size: 14px
+                        height: 100%
+                        border-radius: 0px
+                        width: 85px
+                        margin: 0 10px
+                        @media only screen and (min-width: 992px)
+                            margin: 0 21px
+
+                        &::-webkit-inner-spin-button,
+                        &::-webkit-outer-spin-button
+                            -webkit-appearance: none
+                            -moz-appearance: none
+                            appearance: none
+                            margin: 0
+
+                        @media only screen and (min-width: 576px)
+                            font-size: 14px
+            .viewAll
+                background: $basecolor2
+                span
+                    color: $white
+                    text-transform: uppercase
+                    svg
+                        fill: $white
+                &:before
+                    background: $basecolor
+    #related
+        position: relative        
+        padding: 50px 0  80px
+        @media only screen and (min-width: 568px) 
+            padding: 60px 0
+        @media only screen and (min-width: 992px) 
+            padding: 70px 0
+        @media only screen and (min-width:1551px)
+            padding: 123px 0 115px
+        .flxbox
+            @include display
+            align-items: center
+            justify-content: space-between
+            margin-bottom: 15px
+            @media only screen and (min-width: 992px) 
+                margin-bottom: 30px
+            .mainHead
+                margin-bottom: 0
+            .viewAll
+                background: $basecolor2
+                @media only screen and (max-width: 568px) 
+                    position: absolute
+                    bottom: 25px
+                    left: 0
+                    right: 0
+                    margin: auto
+                span
+                    color: $white
+                    text-transform: uppercase
+                    svg
+                        fill: $white
+                &:before
+                    background: $basecolor 
+        .owl-nav
+            @media only screen and (max-width: 992px) 
+                display: none
+        .productCard
+            background: #F2F2F2
+

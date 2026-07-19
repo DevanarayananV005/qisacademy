@@ -1,0 +1,165 @@
+.aboutPage
+    #vision
+         
+        position: relative
+        background: rgba(0,35,117,1)
+        padding: 40px 0 
+        @media only screen and (min-width: 768px)
+            padding: 60px 0 40px 
+        @media only screen and (min-width:992px) 
+            background: linear-gradient(90deg, rgba(0,35,117,1) 50%, rgba(191,12,33,1) 50%, rgba(191,12,33,1) 52%)
+        @media only screen and (min-width: 1200px)
+            padding: 74px 0 91px
+        @media only screen and (min-widthg:1351px)
+            padding: 100px 0
+        p
+            color: $white
+            max-width: 640px
+        .left, .right
+            position: relative
+        .Title
+            font-size: 87px
+            font-weight: 700
+            color: #B50014
+            transform: rotate(90deg)
+            position: absolute 
+            top: 100px
+            right: -100px 
+            @media only screen and (max-width:992px) 
+                display: none
+
+
+        .left
+            .Title 
+                color: #001D63
+                bottom: 45px
+                right: -15px
+                top: inherit
+    #history
+        position: relative
+        padding: 40px 0 
+        @media only screen and (min-width: 768px)
+            padding: 60px 0 40px 
+        @media only screen and (min-width: 1200px) 
+            padding: 67px 0 80px
+        .mainHead 
+            margin-bottom: 30px
+            @media only screen and (min-width:1551px) 
+                margin-bottom: 60px
+        .subT
+            max-width: 982px
+            font-weight: 400
+            text-align: center
+            margin: 0 auto
+            color: #010101
+        .historySlider
+            .hCard
+                position: relative
+                border-left: 1px solid #707070
+                padding: 0 32px
+                .Date
+                    font-size: 22px
+                    font-weight: 700
+                    color: #BF0C21
+                    padding: 10px 0
+                    position: relative
+                    line-height: 22px
+                    margin-bottom: 15px 
+                    @media only screen and (min-width:768px) 
+                        font-size: 24px
+                        line-height: 24px
+                    @media only screen and (min-width:992px) 
+                        font-size: 26px
+                        line-height: 26px
+                    @media only screen and (min-width:1200px) 
+                        font-size: 28px
+                        line-height: 28px
+                        margin-bottom: 25px
+                    @media only screen and (min-width:1351px) 
+                        font-size: 35px
+                        line-height: 35px
+                    @media only screen and (min-width:1551px) 
+                        font-size: 40px
+                        line-height: 40px
+                        margin-bottom: 67px
+
+                    &::before
+                        position: absolute
+                        content: ""
+                        left: -32px
+                        top: 0
+                        bottom: 0
+                        background: #002375
+                        width: 8px
+                        height: 100%
+                .imgBox
+                    width: 100%
+                    height: 100%
+                    overflow: hidden
+                    margin-bottom: 20px
+                    @media only screen and (min-width:1351px) 
+                        margin-bottom: 50px
+                    img
+                        @include imgFit
+                        transition: all 0.5s
+                p
+                    max-width: 270px
+
+    #team
+        position: relative
+        padding: 90px 0 125px
+        background: rgba(241, 241, 241, 0.3)
+        .owl-carousel 
+            .owl-stage-outer
+                overflow: visible
+                .owl-item
+                    opacity: 0
+                    &.active
+                        opacity: 1
+        .teamCard   
+            transition: all 0.5s
+            display: block
+            position: relative
+            overflow: hidden
+            .Title
+                font-size: 60px
+                font-weight: 700
+                color: rgba(181, 0, 20, 0.17)
+                transform: rotate(90deg)
+                position: absolute 
+                right: 0 
+                top: 89px
+                right: -75px
+                margin: auto
+                text-transform: uppercase 
+                z-index: 1
+                opacity: 0
+                visibility: hidden
+                transition: all 0.5s
+                @media only screen and (min-width:568px) 
+                    top: 89px
+                    right: -95px
+                    font-size: 75px
+            &:hover
+                box-shadow: 0 3px 25px rgba(0, 0, 0, 10%)
+                .info
+                    padding: 19px 32px
+                .imgBox
+                    img
+                        transform: scale(1.1)
+                .Title
+                    opacity: 1
+                    visibility: visible
+            .imgBox
+                width: 100%  
+                overflow: hidden
+                img
+                    @include imgFit
+                    transition: all 0.5s
+            .info
+                transition: all 0.5s
+                padding: 19px 0
+                .cmnTxt
+                    font-weight: 500
+                .post
+                    font-size: 16px

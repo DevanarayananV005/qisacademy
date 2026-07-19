@@ -1,0 +1,66 @@
+.projectPage
+    #project
+        position: relative        
+        background: #F2F2F2
+        position: relative
+        padding: 50px 0 
+        @media only screen and (min-width: 768px)
+            padding: 60px 0 40px 
+        @media only screen and (min-width: 1200px) 
+            padding: 75px 0
+        @media only screen and (min-width: 1351px) 
+            padding: 130px 0 
+        .projectBox
+            &::after
+                position: absolute 
+                right: 0
+                height: 100%
+                bottom: 0    
+                width: 100%  
+                background: linear-gradient(189deg, rgba(255,255,255,0.23012955182072825) 32%, rgba(0,0,0,0.8911939775910365) 99%)
+                content: ''
+                transition: all 0.5s
+                z-index: 1
+            &:hover 
+                .infoSec
+                    bottom: 0
+                    p
+                        display: block
+                        opacity: 1
+                        visibility: visible
+                &::after
+                    height: 0
+            .infoSec
+                opacity: 1
+                visibility: visible
+                text-align: center
+                @media only screen and (min-width: 678px) 
+                    bottom: -85px
+                    text-align: inherit
+
+
+                .title
+                    transform: none 
+            .location
+                display: flex
+                align-items: center
+                margin-bottom: 10px
+                @media only screen and (max-width: 678px) 
+                    justify-content: center
+                .icon
+                    svg
+                        width: 11px
+                        height: 15px
+                        fill: $white
+                .cmnTxt
+                    color: $white
+                    padding: 0 9px
+                    margin-bottom: 0
+
+            p
+                color: $white
+                font-size: 16px
+                opacity: 0
+                visibility: hidden 
+                transition: all 0.5s
+                line-height: 20px

@@ -1,0 +1,195 @@
+//ARABIC
+/************* ****** *************/
+/************* ARABIC *************/
+/************* ****** *************/
+html:lang(en)
+    // header
+
+// *********************************************************************************************
+// *********************************************************************************************
+// *********************************************************************************************
+html:lang(ar)
+    // font-family: $fontstack2
+    direction: rtl
+    text-align: right
+    body
+        // font-family: $fontstack2
+        font-weight: 400
+        text-align: right
+    .owl-carousel, .slick-slider, svg
+        direction: initial
+        .owl-item
+            direction: rtl
+    #Header 
+        .HeaderMenu 
+            .topbar 
+                ul
+                    &::after
+                        @media only screen and (min-width: 992px)
+                            left: -100%
+                            right: inherit
+                    li
+                        &:not(:last-of-type)
+                            @media only screen and (min-width: 992px)
+                                margin: 0
+                                margin-left: 30px
+            #HeaderPOP 
+                .accordion 
+                    .accordion-item:last-child 
+                        .accordion-header 
+                            a
+                                padding: 0 27px  0 0
+                                
+    .fixedRit
+        direction: ltr
+        right: inherit
+        left: 0
+        @media only screen and (min-width:1200px)
+            left: 61px
+        ul
+            .quote
+                border-radius: 0 10px 0px 0
+    #MainSlider 
+        .carousel-indicators 
+            left: inherit
+            right: 15px
+            button
+                &:not(:last-of-type)
+                margin-left: 15px
+                margin-right: inherit
+                @media only screen and (min-width: 992px)
+                    margin-left: 20px
+                @media only screen and (min-width: 1551px)
+                    margin-left: 38px
+    #getIntouch
+        @media only screen and (min-width:992px)
+            background: linear-gradient(90deg, rgba(191,12,33,1)  45%, rgba(241,241,241,1)45%)
+        .flxBox 
+            .btnSec
+                @media only screen and (min-width: 668px)
+                    right: 0
+                    left: inherit 
+            .ritSec
+                padding-right: inherit
+                margin-left: inherit
+                @media only screen and (min-width: 668px) 
+                    margin-right: -50px 
+                @media only screen and (min-width: 1551px)
+                    padding-left: 110px
+                .info 
+                    padding-right: inherit
+                    padding-right: 15px
+                    @media only screen and (min-width: 768px)
+                        padding-right: 25px
+                    @media only screen and (min-width: 1551px)
+                         
+                        padding-right: 45px
+        .ritBox
+            @media only screen and (min-width: 992px)
+                padding: 0
+                padding-right: 98px
+    footer
+        .address 
+            .item
+                .info
+                    padding-left: inherit
+                    padding-right: 27px
+        .CopyRight
+            p
+                direction: ltr
+            .social
+                margin-right: 28px
+                margin-left: 0 
+                li
+                    margin-bottom: 0
+                    margin-right: 0 !important
+                    &:not(:last-of-type)
+                        margin-left: 12px
+                        @media only screen and ( min-width: 1200px )
+                            margin-left: 18px
+    #vision
+        @media only screen and (min-width:992px)  
+            background: linear-gradient(90deg, rgba(191,12,33,1) 42%, rgba(191,12,33,1) 50%, rgba(0,35,117,1) 50%)        
+        .Title 
+            left: -100px 
+            right: inherit
+        .left
+            .Title  
+                left: -15px
+                right: inherit
+    #history
+        .historySlider
+            .hCard 
+                border: none
+                border-right: 1px solid #707070
+            .Date
+                &::before
+                    left: inherit
+                    right: -32px
+    .productPage
+        .rtSec
+            padding-left: inherit
+            @media only screen and (min-width: 992px)
+                padding-right: 20px 
+            @media only screen and (min-width: 1441px) 
+                padding-right: 40px
+            .topHeader
+                .proInfo 
+                    margin-right: inherit
+                    @media only screen and (min-width: 992px)
+                        margin-left: 28px 
+                .SortBy 
+                    padding-left: inherit
+                    padding-right: 20px
+                    .label
+                        border-right: 0 !important
+                        border-left: 1px solid #DFDFDF 
+                    .CustomeSelect
+                        .SelectSelected
+                            &:after
+                                right: inherit
+                                left: 0
+    #sortPop 
+        .modal-content 
+            .ModalHeader 
+                .close
+                    left: 0
+                    right: inherit
+    .productPage 
+        #products 
+            .flxBox 
+                .lftSec 
+                    #filterAccodionModal 
+                        .ModalHeader 
+                            .close
+                                left: 0
+                                right: inherit
+    #productDetail 
+        .proSlideSecCol 
+            padding-right: inherit 
+            @media only screen and (min-width: 992px)
+                padding-left: 30px 
+            @media only screen and (min-width: 1551px)
+                padding-left: 79px
+        .proSlideSec
+            .mainSlide
+                order: 1  
+            .thumbSlide, .carousel-indicators
+                order: 0
+    .contactPage
+        #contact
+            .flxBox
+                .cntBx
+                    .info
+                        padding-left: inherit
+                        padding-right: 25px
+        #branch 
+            .mainRow 
+                .leftSec
+                    padding-right: inherit
+                    @media only screen and (min-width:992px) 
+                        padding-left: 15px 
+                    @media only screen and (min-width:1351px)
+                        padding-left: 30px
+                    @media only screen and (min-width:1551px) 
+                        padding-left: 58px

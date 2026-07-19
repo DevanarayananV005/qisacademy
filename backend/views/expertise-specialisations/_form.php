@@ -1,0 +1,51 @@
+<?php
+
+use yii\helpers\Html;
+use yii\widgets\ActiveForm;
+use dosamigos\ckeditor\CKEditor;
+use kartik\select2\Select2;
+
+/* @var $this yii\web\View */
+/* @var $model common\models\Slider */
+/* @var $form yii\widgets\ActiveForm */
+?>
+
+<div class="slider-form form-inline">
+    <?php $form = ActiveForm::begin(); ?>
+    <div class="row">
+    <div class='col-md-6 col-sm-6 col-xs-12 left_padd'>
+    <?php
+            $data = \yii\helpers\ArrayHelper::map(\common\models\Expertise::find()->where(['status' => 1])->all(), 'id', 'title');
+            echo $form->field($model, 'expertise')->widget(Select2::classname(), [
+                'data' => $data,
+                'language' => 'en',
+                'options' => ['placeholder' => 'Select Course'],
+                'pluginOptions' => [
+                    'allowClear' => true
+                ],
+            ]);
+            ?>
+    </div>
+    <div class='col-md-6 col-sm-6 col-xs-12 left_padd'>
+    <?= $form->field($model, 'specialisation')->textInput(['maxlength' => true]) ?>
+    </div>
+    <div class='col-md-6 col-sm-6 col-xs-12 left_padd'>
+    <?= $form->field($model, 'status')->dropDownList(['1' => 'Enabled', '0' => 'Disabled']) ?> 
+    </div> 
+    <div class='col-md-6 col-sm-6 col-xs-12 left_padd'>
+    <?= $form->field($model, 'sort_order')->textInput() ?>
+    </div>
+        </div>
+
+
+    <div class="row">
+        <div class='col-md-12 col-sm-12 col-xs-12'>
+            <div class="form-group">
+                <?= Html::submitButton($model->isNewRecord ? 'Create' : 'Update', ['class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-block btn-success btn-sm', 'style' => 'float:right;']) ?>
+            </div>
+        </div>
+    </div>
+
+    <?php ActiveForm::end(); ?>
+
+</div>

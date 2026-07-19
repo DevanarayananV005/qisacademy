@@ -1,0 +1,303 @@
+.contactPage
+    #contact 
+        position: relative
+        background: #F2F2F2
+        padding: 50px 0 20px
+        @media only screen and (min-width:992px)
+            padding: 60px 0 20px
+        @media only screen and (min-width:1351px)
+            padding: 92px 0 30px
+        .mainHead
+            .mainTitle
+                @media only screen and (min-width:1351px)
+                    font-size: 40px
+        .flxBox
+            display: flex
+            background: $white
+            padding: 35px 25px
+            flex-wrap: wrap
+            justify-content: center 
+            box-shadow: 0 3px 50px rgba(143, 143, 143,.16)
+            @media only screen and (min-width:1200px)
+                flex-wrap: nowrap
+            @media only screen and (min-width:1551px)
+                padding: 57px 50px
+            >*
+                width: 100%
+                @media only screen and (min-width:678px)
+                    width: calc(100% / 2)
+                &:not(:last-of-type)                    
+                    margin-bottom: 15px
+                @media only screen and (min-width:1200px)
+                    width: calc(100% / 3)
+                    margin-bottom: 0
+                &:first-child 
+                    width: 100%
+                    @media only screen and (min-width:1200px)
+                        width: 550px
+                    @media only screen and (min-width:1341px)
+                        width: 670px
+            .cntBx
+                @include display 
+                .icon
+                    width: 50px 
+                    height: 50px
+                    background: #F9F9F9
+                    @include center
+                    @media only screen and (min-width:992px)
+                        width: 60px 
+                        height: 60px
+                    @media only screen and (min-width:1551px)
+                        width: 98px 
+                        height: 98px
+                    svg
+                        width: 20px
+                        height: 20px
+                        fill: $basecolor2
+                        @media only screen and (min-width:992px)
+                            width: 25px
+                            height: 25px
+                        @media only screen and (min-width:1551px)
+                            width: 33px
+                            height: 33px
+                .info
+                    padding-left: 25px
+                    width: calc(100% - 50px)
+                    @media only screen and (min-width:992px)
+                        width: calc(100% - 60px)
+                    @media only screen and (min-width:1551px)
+                        width: calc(100% - 98px)
+                    p
+                        margin-bottom: 0
+                        max-width: 441px
+                    .Title
+                        font-size: 17px
+                        font-weight: 700
+                        color: $black
+                        margin-bottom: 7px
+                        @media only screen and (min-width:768px)
+                            font-size: 18px
+                        @media only screen and (min-width:992px)
+                            font-size: 21px
+                        @media only screen and (min-width:1341px)
+                            font-size: 23px
+                        @media only screen and (min-width:1551px)
+                            font-size: 25px
+                    .linkBtn
+                        display: block
+                        color: #000000
+                        font-size: 15px
+                        width: fit-content
+                        @media only screen and (min-width:992px)
+                            font-size: 16px
+                        @media only screen and (min-width:1341px)
+                            font-size: 18px
+                        @media only screen and (min-width:1551px)
+                            font-size: 20px
+                        &:hover
+                            color: $basecolor2
+
+    #branch
+        position: relative
+        padding: 20px 0  30px
+        background: #F2F2F2 
+        @media only screen and (min-width:1351px)
+            padding: 30px 0 58px
+        .mainHead
+            .mainTitle
+                @media only screen and (min-width:1351px)
+                    font-size: 40px
+        .mainRow
+            display: flex
+            flex-wrap: wrap
+            @media only screen and (max-width:992px)
+                margin: -7.5px
+            >*
+                @media only screen and (max-width:992px)
+                    padding: 7.5px
+            .leftSec
+                @media only screen and (min-width:992px)
+                    width: calc(100% - 400px)
+                    padding-right: 15px
+                @media only screen and (min-width:1200px)
+                    width: calc(100% - 450px)
+                @media only screen and (min-width:1351px)
+                    padding-right: 30px
+                @media only screen and (min-width:1551px)
+                    width: calc(100% - 640px)
+                    padding-right: 58px
+                .locationBx
+                    @include display
+                    background: #FFFFFF
+                    box-shadow: 0 3px 50px rgba(143, 143, 143,.16)
+                    &:not(:last-of-type)
+                        margin-bottom: 15px
+                        @media only screen and (min-width:1551px)
+                            margin-bottom: 54px
+                    .firstSec
+                        width: 100%
+                        @media only screen and (min-width:578px)
+                            width: 250px
+                        @media only screen and (min-width:1200px)
+                            width: 280px
+                        @media only screen and (min-width:1551px)
+                            width: 341px
+                        .location
+                            width: 100%
+                            height: 250px
+                            filter: grayscale(1)
+                            @media only screen and (min-width:578px)
+                                height: 100%
+                    .seconSec 
+                        width: 100%
+                        padding: 30px 
+                        @media only screen and (min-width:578px)
+                            width: calc(100% - 250px) 
+                        @media only screen and (min-width:1200px)
+                            width: calc(100% - 280px) 
+                        @media only screen and (min-width:1551px)
+                            width: calc(100% - 341px) 
+                            padding: 45px 35px 45px 52px
+                        .conTctBx
+                            display: flex
+                            &:not(:last-of-type)
+                                margin-bottom: 25px
+                            .icon   
+                                svg
+                                    width: 22px
+                                    height: 22px
+                                    fill: $basecolor2
+                            .info
+                                padding: 0 10px
+                                @media only screen and (min-width:1200px)
+                                    padding: 0 33px
+                                .cmnTxt 
+                                    font-size: 18px
+                                    line-height: 18px
+                                    margin-bottom: 10px
+                                    @media only screen and (min-width:1551px)
+                                        margin-bottom: 30px
+                                        line-height: 20px
+                                        font-size: 20px
+                                p
+                                    font-size: 16px
+                                    margin-bottom: 0
+                                .linkBtn
+                                    display: block
+                                    color: #000000
+                                    font-size: 15px
+                                    width: fit-content
+                                    @media only screen and (min-width:992px)
+                                        font-size: 16px
+                                    @media only screen and (min-width:1341px)
+                                        font-size: 18px
+                                    @media only screen and (min-width:1551px)
+                                        font-size: 20px
+                                    &:hover
+                                        color: $basecolor2
+
+            .RitSec 
+                width: 100%
+                @media only screen and (min-width:992px)
+                    width: 400px
+                @media only screen and (min-width:1200px)
+                    width: 450px
+                @media only screen and (min-width:1551px)
+                    width: 640px
+                    
+                .contactCard
+                    padding: 30px
+                    box-shadow: 0 3px 50px rgba(143, 143, 143,.16)
+                    background: $white
+                    height: 100%
+                    border-bottom: 5px solid $basecolor
+                    @media only screen and (min-width:1200px)
+                        padding: 50px
+                    @media only screen and (min-width:1551px)
+                        padding: 78px
+                    .mainHead
+                        margin-bottom: 15px
+                        @media only screen and (min-width:1551px)
+                            margin-bottom: 30px
+                        .mainTitle
+                            @media only screen and (min-width:1551px)
+                                font-size: 55px
+                    .form-control
+                        border-bottom: 1px solid rgba(0, 0, 0,0.23)
+                        &::placeholder
+                            color: #000000
+                        &:focus
+                            border-bottom: 1px solid $basecolor2
+                            &::placeholder
+                                color: $basecolor2
+                    button
+                        border-radius: 0
+                        margin: 0
+                        border: none
+                        margin-top: 30px
+    #company
+        position: relative
+        padding: 20px 0  0 0px
+        background: #F2F2F2 
+        z-index: 0
+        @media only screen and (min-width:1351px)
+            padding: 30px 0 0px 
+        .row
+            justify-content: center
+        .mainHead
+            .mainTitle
+                @media only screen and (min-width:1351px)
+                    font-size: 40px
+        .cardBox
+            box-shadow: 0 3px 50px rgba(143, 143, 143,.16)
+            padding: 30px
+            background: $white
+            width: 100%
+            height: 100%
+            border-radius: 0
+            @media only screen and (min-width:1551px)
+                padding: 47px 55px
+            .cmnTxt 
+                font-size: 18px
+                line-height: 23px
+                margin-bottom: 20px
+                font-weight: 700
+                @media only screen and (min-width:1551px)
+                    margin-bottom: 30px
+                    line-height: 25px
+                    font-size: 20px
+            .conTctBx
+                display: flex
+                &:not(:last-of-type)
+                    margin-bottom: 10px
+                .icon   
+                    svg
+                        width: 22px
+                        height: 22px
+                        fill: $basecolor2
+                .info
+                    padding: 0 10px
+                    @media only screen and (min-width:1200px)
+                        padding: 0 33px
+                    
+                    p
+                        font-size: 16px
+                        margin-bottom: 0
+                    .linkBtn
+                        display: block
+                        color: #000000
+                        font-size: 15px
+                        width: fit-content
+                        @media only screen and (min-width:992px)
+                            font-size: 16px
+                        @media only screen and (min-width:1341px)
+                            font-size: 18px
+                        @media only screen and (min-width:1551px)
+                            font-size: 20px
+                        &:hover
+                            color: $basecolor2
+        .location
+            position: relative
+            margin-top: -40px
+            z-index: -1
+            filter: grayscale(1)

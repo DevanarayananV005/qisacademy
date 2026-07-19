@@ -1,0 +1,176 @@
+//MAINSLIDER
+#MainSlider 
+    position: relative 
+    #myCarousel
+        width: 100%
+        position: relative
+    .carousel-item 
+        position: relative
+        height: 450px
+        @media only screen and (min-width:578px) 
+            height: 365px
+        @media only screen and (min-width:768px) 
+            height: 420px
+        @media only screen and (min-width:992px) 
+            height: 510px
+        &::after
+            content: ""
+            position: absolute
+            left: 0
+            top: 0
+            height: 100%
+            width: 100%
+            background: rgba(0, 35, 117, 0.89)
+        img 
+            object-fit: cover
+            width: 100%
+            height: 100%
+            transform-origin: center !important 
+            transition: .9s all
+         
+        .row
+            align-items: center 
+            @media only screen and (max-width:578px)
+                flex-direction: column-reverse
+        .imgBox
+            max-width: 220px
+            margin: 0 auto 
+            @media only screen and (min-width:578px) 
+                max-width: 450px
+            img
+                transform: translateY(30px)
+                width: 100%
+                height: 100%
+                object-fit: cover 
+                opacity: 0
+        .CarouselCntnt
+            position: absolute
+            height: fit-content
+            height: -moz-fit-content
+            width: 100%
+            left: 0 
+            z-index: 20  
+            bottom: 75px
+            @media only screen and (min-width:568px) 
+                bottom: 100px
+            @media only screen and (min-width:992px) 
+                bottom: 125px
+                left: 0
+                margin: auto            
+            .MainTitle
+                color: rgb(255, 255, 255)
+                opacity: 0
+                font-weight: 500
+                transition: all .5s
+                transform: translateY(30px)
+                font-size: 22px
+                line-height: 27px
+                margin-bottom: 10px 
+                max-width: 685px
+                @media only screen and (min-width: 468px)
+                    font-size: 28px
+                    line-height: 34px
+                @media only screen and (min-width: 768px)
+                    font-size: 32px
+                    line-height: 37px
+                @media only screen and (min-width: 992px)
+                    font-size: 36px
+                    line-height: 42px
+                @media only screen and (min-width: 1200px)
+                    font-size: 42px
+                    line-height: 47px
+                @media only screen and (min-width: 1360px)
+                    font-size: 52px
+                    line-height: 57px
+                @media only screen and (min-width: 1551px)
+                    font-size: 70px
+                    line-height: 75px
+            .subT
+                font-weight: 400
+                color: #fff 
+                opacity: 0
+                transition: all .8s
+                transform: translateY(10px)
+                margin-bottom: 10px
+                font-size: 13px
+                line-height: 25px  
+                max-width: 567px
+                @media only screen and (min-width: 576px)
+                    font-size: 16px
+                    line-height: 28px
+                @media only screen and (min-width: 768px)
+                    font-size: 18px 
+                    margin-bottom: 30px
+                @media only screen and (min-width: 992px)
+                    font-size: 20px 
+                br
+                    @media only screen and (max-width: 768px)
+                        display: none
+            .readMore
+                opacity: 0
+                transition: all 1s
+                transform: translateY(40px)
+        &.active
+            .CarouselCntnt
+                .subT, .MainTitle, img, .readMore
+                    opacity: 1
+                    transform: translateY(0px)
+    .container
+        position: relative 
+    .carousel-indicators 
+        position: absolute
+        right: inherit
+        margin: 0
+        bottom: 30px
+        left: 15px
+        z-index: 2
+        display: flex 
+        padding: 0
+        @media only screen and (min-width:578px) 
+            bottom: 50px
+        @media only screen and (min-width:768px) 
+            bottom: 60px
+        @media only screen and (min-width:992px) 
+            bottom: 71px
+        button
+            border-radius: 100%
+            background-color: #fff
+            opacity: 1
+            padding: 0
+            margin: 0
+            outline: none
+            box-shadow: none
+            transition: all .3s
+            width: 9px
+            height: 9px
+            border: none
+            position: relative
+            z-index: 0
+            overflow: hidden
+            &::after
+                content: ""
+                position: absolute
+                border-radius: 50% 
+                z-index: 1
+                left: 0
+                top: 0
+                bottom: 0
+                right: 0
+                margin: auto
+                opacity: 0
+                visibility: hidden
+                transition: .4s all
+                width: 10px
+                height: 10px
+                background: #4772D6
+
+            &:not(:last-of-type)
+                margin-right: 15px
+                @media only screen and (min-width: 992px)
+                    margin-right: 20px
+                @media only screen and (min-width: 1551px)
+                    margin-right: 38px
+            &.active
+                &::after
+                    opacity: 1
+                    visibility: visible

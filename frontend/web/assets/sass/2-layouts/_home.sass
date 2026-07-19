@@ -1,0 +1,828 @@
+//HOME_PAGE
+/************** ******* **************/
+/************* HOME_PAGE *************/
+/************** ******* **************/
+
+.homePage
+    overflow: visible !important
+    #courses
+        position: relative
+        padding: 50px 0
+        background: #efeeed
+        @media only screen and (min-width: 1551px)
+            padding: 60px 0
+        @media only screen and (min-width: 1551px)
+            padding: 70px 0 95px
+
+        .mainHead
+            .mainTitle
+                color: #0e8b9e
+        .row
+            margin: -7.5px
+            justify-content: center
+            @media only screen and (min-width: 1551px)
+                margin: -15px
+            >*
+                padding: 7.5px
+                @media only screen and (min-width: 1551px)
+                    padding: 15px
+        .courseCard
+            background: $white
+            border: 1px solid #4faab8
+            border-radius: 33px
+            width: 100%
+            height: 100%
+            overflow: hidden
+            box-shadow: 6px 0 3px rgba(0, 0, 0, 14%)
+            display: block
+            transition: all 0.5s
+            position: relative
+            z-index: 0
+            &:hover
+                transition: all 0.5s
+                .topSec
+                    // padding-bottom: 40px
+                    .title
+                        color: $white
+                    .icon
+                        svg
+                            fill: $white
+                        img
+                            filter: grayscale(1) brightness(20)
+                    &::before
+                        height: 100%
+                .bottomSec
+                    .contentBox
+                        visibility: hidden
+                        opacity: 0
+                    .detailSec
+                        visibility: visible
+                        opacity: 1
+                        height: 100%
+
+            .topSec
+                padding: 25px 25px 40px
+                position: relative
+                @media only screen and (min-width: 1200px)
+                    padding: 35px 35px 10px
+                &::before
+                    position: absolute
+                    content: ''
+                    top: -20px
+                    width: 100%
+                    height: 0%
+                    background: $basecolor2
+                    left: 0
+                    z-index: -1
+                    transition: all 0.8s
+                    border-radius: 50%
+                    transform: scale(1.2)
+
+                .icon
+                    margin: 0 auto
+                    width: 50px
+                    height: 50px
+                    margin-bottom: 20px
+                    @media only screen and (min-width: 1441px)
+                        margin-bottom: 30px
+                    svg
+                        width: 50px
+                        height: 50px
+                        fill: #0e8b9e
+                    img
+                        display: block
+                .title
+                    font-size: 16px
+                    color: #231f20
+                    font-weight: 600
+                    text-transform: uppercase
+                    text-align: center
+                    margin: 0 auto
+                    // margin-bottom: 15px
+                    @media only screen and (min-width: 992px)
+                        font-size: 18px
+                    @media only screen and (min-width: 1441px)
+                        font-size: 20px
+            .bottomSec
+                position: relative
+                .contentBox
+                    padding: 0 15px 15px
+                    transition: all 0.5s
+                    transform: translate(0, -15px)
+                    @media only screen and (min-width: 1200px)
+                        padding: 0 25px 25px
+
+                    .subT
+                        font-size: 15px
+                        color: #939393
+                        font-weight: 400
+                        line-height: 25px
+                        text-align: center
+                        transition: all 0.5s
+                        margin: 0 auto
+                        @media only screen and (min-width: 992px)
+                            max-width: 250px
+                .imgBox
+                    width: 100%
+                    height: 100%
+                    @media only screen and (min-width: 992px)
+                        height: 180px
+                    @media only screen and (min-width: 1441px)
+                        height: 228px
+                    img
+                        @include imgFit
+                .detailSec
+                    position: absolute
+                    bottom: 0
+                    left: 0
+                    width: 100%
+                    height: 0%
+                    background: $white
+                    padding: 35px 3px
+                    display: flex
+                    align-items: center
+                    justify-content: center
+                    opacity: 0
+                    visibility: hidden
+                    transition: all 0.8s
+                    transition-delay: 0.2s
+                    .innerBox
+                        width: 100%
+                        ul
+                            width: 100%
+                            text-align: center
+                            li
+                                a
+                                    font-size: 14px
+                                    font-weight: 500
+                                    color: #000000
+                                    text-transform: uppercase
+                                    width: 100%
+                                    display: block
+                                    padding: 10px 0
+                                    transition: all 0.5s
+                                    @media only screen and (min-width: 1200px)
+                                        font-size: 16px
+                                    @media only screen and (min-width: 1441px)
+                                        padding: 15px 0
+                                    &:hover
+                                        background: #f6f6f6
+                        .learmore
+                            text-transform: uppercase
+                            margin: 10px auto
+                            width: 155px
+                            height: 48px
+                            display: flex
+                            align-items: center
+                            justify-content: center
+
+    #projects
+        position: relative
+        z-index: 0
+        &::before
+            position: absolute
+            content: ''
+            top: 0
+            height: 100%
+            left: 0
+            width: 25%
+            background: #14acb9
+            z-index: -1
+        .custom_container
+            @media only screen and (max-width:992px)
+                max-width: 100%
+                padding: 0
+        .mainRow
+            display: flex
+            flex-wrap: wrap
+            .leftBox
+                width: 100%
+                order: 2
+                position: relative
+                @media only screen and (min-width:768px)
+                    width: 50%
+                    order: 1
+                @media only screen and (min-width:1200px)
+                    width: 575px
+                @media only screen and (min-width:1441px)
+                    width: 700px
+                .animBx
+                    position: absolute
+                    width: 140px
+                    height: 125px
+                    right: 50px
+                    top: 50px
+                    .square
+                        bottom: 0
+                        left: 0
+                        right: 0
+                        margin: auto
+                    .square1
+                        top: 0
+                        left: 0
+                        right: auto
+                    .square2
+                        top: 25px
+                        right: 0
+                        left: auto
+                .animBx1
+                    position: absolute
+                    width: 98px
+                    height: 109px
+                    right: 190px
+                    bottom: 35px
+                    .square
+                        bottom: 0
+                        top: 0
+                        margin: auto
+                        left: auto
+                        right: 0
+                        width: 35px
+                        height: 35px
+                    .square1
+                        top: auto
+                        bottom: 0
+                        left: 0
+                        right: auto
+                        width: 20px
+                        height: 20px
+                    .square2
+                        top: 0
+                        width: 25px
+                        height: 25px
+                        right: 60px
+                        left: auto
+                .leftSec
+                    padding: 30px 15px
+                    background: #14acb9
+                    height: 100%
+                    width: 100%
+                    @media only screen and (min-width:768px)
+                        padding: 60px 15px
+                    @media only screen and (min-width:1351px)
+                        min-height: 545px
+                        padding: 90px 15px
+                    .mainHead
+                        &::after
+                            @media only screen and (min-width:768px)
+                                bottom: -25px
+
+                    p
+                        @media only screen and (min-width:768px)
+                            max-width: 510px
+                    .more
+                        width: fit-content
+                        font-size: 14px
+                        font-weight: 500
+                        padding: 10px 10px
+                        background: transparent
+                        border: 1px solid $black
+                        border-radius: 3px
+                        width: 130px
+                        height: 40px
+                        @media only screen and (min-width:992px)
+                            width: 155px
+                            height: 51px
+                        @media only screen and (min-width:1351px)
+                            padding: 16px 10px
+                            font-size: 16px
+                        span
+                            color: $black
+                        &:hover
+                            border: 1px solid $basecolor
+                            span
+                                color: $white
+            .ritBox
+                position: relative
+                width: 100%
+                order: 1
+                @media only screen and (min-width:768px)
+                    width: calc(100% - 50%)
+                    order: 2
+                @media only screen and (min-width:1200px)
+                    width: calc(100% - 575px)
+                @media only screen and (min-width:1441px)
+                    width: calc(100% - 700px)
+                .imgBox
+                    width: 100%
+                    height: 100%
+                    @media only screen and (min-width:768px)
+                        position: absolute
+                        top: 0
+                        left: 0
+                    img
+                        @include imgFit
+
+    #testimonial
+        position: relative
+        padding: 40px 0
+        @media only screen and (min-width:768px)
+            padding: 60px 0
+        @media only screen and (min-width:1351px)
+            padding: 85px 0
+        .mainHead
+            .mainTitle
+                color: #000
+                text-transform: capitalize
+            &::after
+                opacity: 1
+        .testimonialSlider
+            .testimonialCard
+                &::before
+                    background: #960202
+            .owl-dots
+                button.active
+                    border-color: #960202 !important
+
+    #liveInstructor
+        position: relative
+        padding: 40px 0
+        z-index: 0
+        background: #eec418
+        @media only screen and (min-width:992px)
+            padding: 60px 0
+        @media only screen and (min-width:1441px)
+            padding: 75px 0 85px
+        // &::before
+        //     content: ''
+        //     position: absolute
+        //     top: 0
+        //     left: 0
+        //     width: 50%
+        //     height: 100%
+        //     z-index: -1
+        //     background: #eec418
+        .mainHead
+            margin-bottom: 55px
+            @media only screen and (min-width:576px)
+                margin-bottom: 80px
+            @media only screen and (min-width:1441px)
+                margin-bottom: 110px
+        .row
+            margin: 0
+            >*
+                padding: 0
+        .container
+            // position: relative
+            z-index: 1
+        .ritBx
+            top: 0
+            z-index: -1
+            right: 0
+            height: 100%
+            @media only screen and (min-width:992px)
+                width: 50%
+                position: absolute
+            @media only screen and (max-width:992px)
+                max-width: 450px
+                margin: 0 0 0 auto
+            @media only screen and (max-width:768px)
+                margin: 0 0 0 auto
+                margin-top: 20px
+            img
+                @media only screen and (min-width:992px)
+                    height: 100%
+                    object-fit: cover
+        .contenTBox
+            position: relative
+            z-index: 1
+            @media only screen and (min-width:768px)
+                max-width: 470px
+            .item
+                display: flex
+                flex: wrap
+                &:not(:last-of-type)
+                    margin-bottom: 15px
+                    @media only screen and (min-width:576px)
+                        margin-bottom: 25px
+                    @media only screen and (min-width:768px)
+                        margin-bottom: 15px
+                    @media only screen and (min-width:1441px)
+                        margin-bottom: 25px
+                .icon
+                    width: 40px
+                    height: fit-content
+                    height: -moz-fit-content
+                    position: relative
+                    @media only screen and (min-width:568px)
+                        width: 50px
+                    @media only screen and (min-width:1200px)
+                        width: 60px
+                    &::after
+                        position: absolute
+                        content: ''
+                        bottom: -7px
+                        right: -7px
+                        margin: auto
+                        height: 27px
+                        width: 27px
+                        border-radius: 50%
+                        background: rgba(237, 28, 36, .13)
+                        transition: all 0.5s
+                    svg
+                        width: 40px
+                        height: 40px
+                        fill: $black
+                        @media only screen and (min-width:568px)
+                            width: 50px
+                            height: 50px
+                        @media only screen and (min-width:1441px)
+                            width: 60px
+                            height: 60px
+                .info
+                    width: calc(100% - 40px)
+                    padding-left: 15px
+                    @media only screen and (min-width:1200px)
+                        width: calc(100% - 50px)
+                    @media only screen and (min-width:1200px)
+                        padding-left: 35px
+                        width: calc(100% - 60px)
+                    .mainTxt
+                        font-size: 18px
+                        color: rgb(0, 0, 0)
+                        font-weight: 600
+                        @media only screen and (min-width:468px)
+                            font-size: 20px
+                        @media only screen and (min-width:568px)
+                            font-size: 22px
+                        @media only screen and (min-width:768px)
+                            font-size: 25px
+                        @media only screen and (min-width:1441px)
+                            font-size: 30px
+                    p
+                        margin: 0
+        .imgBox
+            width: 45%
+            height: 100%
+            position: absolute
+            top: 0
+            right: 0
+            img
+                @include imgFit
+
+    #faq
+        position: relative
+        padding: 40px 0
+        @media only screen and (min-width: 1200px)
+            padding: 60px 0
+        @media only screen and (min-width: 1351px)
+            padding: 75px 0
+        .mainHead
+            .mainTitle
+                text-transform: uppercase
+        .leftSec
+            position: relative
+            @media only screen and (max-width: 992px)
+                order: 2
+            .quoteSec
+                position: relative
+                top: 40px
+                width: fit-content
+                @media only screen and (max-width: 992px)
+                    margin: 0 auto
+
+                .quote
+                    position: absolute
+                    top: -20px
+                    left: 0px
+                    z-index: -1
+                .lady
+                    position: relative
+                    left: 30px
+                    @media only screen and (min-width: 468px)
+                        left: 60px
+
+        .rtSec
+            #accordFaq
+                .accordion-item
+                    border: none
+                    border-bottom: 1px solid #e5e5e5
+                    padding: 20px 0
+                    .accordion-button
+                        background: none
+                        box-shadow: none
+                        border: none
+                        padding: 0
+                        font-size: 17px
+                        font-weight: 500
+                        color: #231f20
+                        @media only screen and (min-width: 768px)
+                            font-size: 18px
+                        @media only screen and (min-width: 992px)
+                            font-size: 20px
+                        @media only screen and (min-width: 1200px)
+                            font-size: 22px
+                        &::after
+                            background-image: url('../images/plus.png')
+                            transition: all 0.2s
+                            background-size: contain
+                            transform: none
+                        &:not(.collapsed)
+                            &::after
+                                background-image: url('../images/minus.png')
+
+                .accordion-body
+                    padding: 20px 0 0
+                    padding-right: 25px
+                    @media only screen and (min-width: 992px)
+                        padding-right: 45px
+                    p
+                        color: #4e4e4e
+                        margin: 0
+
+#best
+    position: relative
+    padding: 40px 0 20px
+    background: #960155
+    @media only screen and (min-width:768px)
+        padding: 60px 0
+    @media only screen and (min-width:1200px)
+        padding: 70px 0
+    .row
+        margin: -7.5px
+        @media only screen and (min-width:1200px)
+            margin: -20px
+        @media only screen and (min-width:1551px)
+            margin: -27.5px
+        >*
+            padding: 7.5px
+            @media only screen and (min-width:1200px)
+                padding: 20px
+            @media only screen and (min-width:1551px)
+                padding: 27.5px
+    .mainHead
+        @media only screen and (min-width:1551px)
+            margin-bottom: 65px
+        .subT
+            color: #f689c6
+    .leftSec
+        position: relative
+        width: 100%
+        .yearBox
+            border-radius: 20px
+            padding: 15px 15px
+            width: fit-content
+            position: absolute
+            background-color: rgba(150, 1, 85, 0.8)
+            bottom: 15px
+            left: 15px
+            width: 140px
+            height: 140px
+            @media only screen and (min-width:576px)
+                width: 162px
+                height: 170px
+                bottom: 33px
+                left: 33px
+            .year
+                font-size: 65px
+                font-weight: 500
+                color: $white
+                line-height: 65px
+                width: fit-content
+                width: -moz-fit-content
+                margin: auto
+                @media only screen and (min-width:568px)
+                    line-height: 75px
+                    font-size: 75px
+                @media only screen and (min-width:992px)
+                    line-height: 100px
+                    font-size: 100px
+            .caption
+                font-size: 16px
+                font-weight: 500
+                color: $white
+                text-align: center
+                line-height: 20px
+                @media only screen and (min-width:992px)
+                    font-size: 18px
+                    line-height: 22px
+
+        .imgBox
+            border-radius: 30px
+            width: 100%
+            height: 350px
+            overflow: hidden
+            position: relative
+            @media only screen and (min-width:468px)
+                height: 450px
+            @media only screen and (min-width:992px)
+                height: 547px
+            @media only screen and (min-width:1560px)
+                height: 695px
+
+            img
+                @include imgFit
+                transition: all 0.5s
+    .serviceBox
+        ul
+            li
+                &:not(:last-of-type)
+                    margin-bottom: 14px
+                a
+                    display: flex
+                    align-items: center
+                    padding: 15px
+                    background: $white
+                    border-radius: 10px
+                    width: 100%
+                    position: relative
+                    overflow: hidden
+                    z-index: 0
+                    @media only screen and (min-width:568px)
+                        padding: 10px 20px
+                    @media only screen and (min-width:1200px)
+                        padding: 15px 20px
+                    @media only screen and (min-width:1441px)
+                        padding: 20px
+                    @media only screen and (min-width:1551px)
+                        padding: 25px 40px
+
+                    &:before
+                        position: absolute
+                        content: ""
+                        top: 0
+                        left: 0px
+                        width: 0%
+                        height: 100%
+                        background: #620138
+                        border-radius: 50%
+                        transform: scale(2)
+                        z-index: -1
+                        transition: all 0.5s
+                        @media only screen and (min-width:992px)
+                            left: -60px
+                        @media only screen and (min-width:1200px)
+                            left: -72px
+                    &:hover
+                        transition: all 0.5s
+                        &:before
+                            width: 15%
+                            @media only screen and (min-width:500px)
+                                width: 8%
+                            @media only screen and (min-width:992px)
+                                width: 20%
+                        .leftSec
+                            &::after
+                                width: 0
+                            .icon
+                                &::after
+                                    opacity: 0
+                                // img
+                                //     filter: brightness(250)            
+                                svg
+                                    .st0
+                                        fill: #fff
+                                img
+                                    filter: grayscale(1) brightness(20)
+
+                    .leftSec
+                        position: relative
+                        width: 50px
+                        @media only screen and (min-width:576px)
+                            width: 75px
+                        @media only screen and (min-width:1200px)
+                            width: 90px
+                        @media only screen and (min-width:1551px)
+                            width: 102px
+                        &::after
+                            position: absolute
+                            content: ''
+                            top: 0
+                            bottom: 0
+                            right: 0
+                            margin: auto
+                            height: 25px
+                            width: 1px
+                            background: #eaeaea
+                            transition: all 0.5s
+                        .icon
+                            width: 35px
+                            height: 35px
+                            transition: all 0.5s
+                            position: relative
+                            z-index: 0
+                            @media only screen and (min-width:568px)
+                                width: 45px
+                                height: 45px
+                            @media only screen and (min-width:1551px)
+                                width: 53px
+                                height: 55px
+                            img
+                                display: block
+                            svg
+                                transition: .4s all
+                                .st0
+                                    fill: #620138
+
+                            &::after
+                                position: absolute
+                                content: ''
+                                border-radius: 50%
+                                background-color: rgba(255, 221, 222, 0.4)
+                                width: 32px
+                                height: 32px
+                                z-index: -1
+                                bottom: -6px
+                                right: -6px
+                                transition: all 0.5s
+
+                    .info
+                        width: calc(100% - 75px)
+                        padding-left: 20px
+                        @media only screen and (min-width:1200px)
+                            width: calc(100% - 90px)
+                            padding-left: 40px
+                        @media only screen and (min-width:1551px)
+                            width: calc(100% - 110px)
+                        .mainTxt
+                            color: #231f20
+                            font-size: 16px
+                            font-weight: 400
+                            @media only screen and (min-width:992px)
+                                font-size: 18px
+                            @media only screen and (min-width:1441px)
+                                font-size: 20px
+                            @media only screen and (min-width:1551px)
+                                font-size: 22px
+                        .subT
+                            font-size: 14px
+                            color: #676767
+                            @media only screen and (min-width:568px)
+                                font-size: 16px
+                            @media only screen and (min-width:1551px)
+                                font-size: 18px
+    .countSec
+        display: flex
+        flex-wrap: wrap
+        margin-top: 20px
+        @media only screen and (max-width:992px)
+            justify-content: center
+        >*
+            width: calc(100% / 2)
+            padding: 20px
+            transition: all 0.5s
+            text-align: center
+            @media only screen and (min-width:568px)
+                width: calc(100% / 3)
+            @media only screen and (min-width:1200px)
+                padding: 25px
+                text-align: left
+
+            &:hover
+                background: $white
+                border-radius: 10px
+                .mainTxt, .subT
+                    color: #960155
+                .subT
+                    &::after
+                        width: 23px
+                        opacity: 1
+                        visibility: visible
+
+            .mainTxt
+                font-size: 28px
+                font-weight: 600
+                color: $white
+                width: fit-content
+                text-transform: uppercase
+                line-height: 28px
+                @media only screen and (max-width:992px)
+                    margin: 0 auto
+                @media only screen and (min-width:1200px)
+                    font-size: 36px
+                    line-height: 36px
+                @media only screen and (min-width:1551px)
+                    font-size: 46px
+                    line-height: 46px
+
+            .subT
+                color: #f689c6
+                font-weight: 400
+                position: relative
+                padding-bottom: 10px
+                text-transform: uppercase
+                font-size: 14px
+                line-height: 14px
+                @media only screen and (min-width:576px)
+                    font-size: 16px
+                    line-height: 16px
+                @media only screen and (min-width:768px)
+                    font-size: 18px
+                    line-height: 18px
+                @media only screen and (min-width:992px)
+                    font-size: 20px
+                    line-height: 20px
+                &::after
+                    position: absolute
+                    content: ''
+                    bottom: 0
+                    left: 0
+                    width: 0px
+                    height: 2px
+                    background: $basecolor
+                    opacity: 0
+                    visibility: hidden
+                    transition: all 0.5s
+                    @media only screen and (max-width:992px)
+                        right: 0
+                        margin: auto

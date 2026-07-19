@@ -1,0 +1,840 @@
+// layout
+#pageWrapper
+    overflow: hidden
+    margin-top: 89px
+    @media only screen and (min-width:768px)
+        margin-top: 121px
+    @media only screen and (min-width:992px)
+        margin-top: 134px
+    @media only screen and (min-width:1200px)
+        margin-top: 151px
+    @media only screen and (min-width:1441px)
+        margin-top: 170px
+
+#PageBanner
+    z-index: 1
+    display: flex
+    align-items: center
+    justify-content: center
+    position: relative
+    overflow: hidden
+    padding: 30px 0
+    @media only screen and (min-width:768px)
+        padding: 50px 0
+    @media only screen and (min-width:992px)
+        padding: 50px 0 90px
+
+    .square3
+        right: inherit
+        left: 235px
+    .square9
+        position: absolute
+        bottom: 90px
+        left: 300px
+        animation: blink 2s linear infinite
+    .animBx1
+        position: absolute
+        width: 110px
+        height: 100px
+        left: 17%
+        bottom: 50px
+        animation: rotating 30s linear infinite reverse
+        .square
+            bottom: 0
+            left: 0
+            right: 0
+            background: #a2acf7
+            margin: auto
+        .square1
+            top: 0
+            left: 0
+            background: #dafce7
+            right: auto
+        .square2
+            top: 25px
+            background: #dadefc
+            right: 0
+            left: auto
+
+    .bgShape.bnr
+        width: 200px
+        height: 160px
+        left: 20%
+        top: auto
+        bottom: 0
+        .itemWrap
+            .elementSquare
+                animation: none
+                &.lg
+                    background-color: rgb(150, 160, 246)
+                    right: calc(50% - 25px)
+                    top: 0
+                &.sm
+                    top: auto
+                    bottom: 10px
+                    right: 70%
+                    width: 25px
+                    height: 25px
+                    background-color: rgb(218, 252, 231)
+                &.child1
+                    bottom: calc(50% - 17.5px)
+                    right: 10%
+                    background-color: rgba(150, 160, 246, 0.2)
+                    width: 35px
+                    height: 35px
+    .row
+        align-items: center
+        .BannerContent
+            .MainTitle
+                color: rgb(0, 0, 0)
+                font-weight: 600
+                font-size: 24px
+                text-transform: capitalize
+                margin-bottom: 7px
+                @media screen and (min-width: 468px)
+                    font-size: 28px
+                @media screen and (min-width: 768px)
+                    font-size: 35px
+                @media screen and (min-width: 992px)
+                    font-size: 45px
+                @media screen and (min-width: 1551px)
+                    font-size: 50px
+            .subT
+                font-size: 14px
+                font-weight: 400
+                color: #555555
+                margin-bottom: 15px
+                transition: all 0.5s
+
+                @media only screen and (min-width: 768px)
+                    font-size: 16px
+                @media only screen and (min-width: 1200px)
+                    font-size: 18px
+                    max-width: 560px
+                @media only screen and (min-width: 1351px)
+                    font-size: 20px
+                @media only screen and (min-width: 1551px)
+                    font-size: 22px
+        .leftSec
+            padding: 0 25px 0 48px
+            position: relative
+            display: none
+            @media only screen and (min-width: 576px)
+                display: block
+            .shape3
+                display: none
+                bottom: 50px
+                left: 0px
+                z-index: 1
+                width: 70px
+                animation: EqIconanim 10s linear infinite
+                @media only screen and (min-width:992px)
+                    width: auto
+                    left: -35px
+            &::before
+                position: absolute
+                content: ''
+                background: url('../images/dot.png') no-repeat
+                bottom: 0
+                right: 165px
+                width: 40px
+                height: 40px
+                right: 0
+                left: 70px
+                margin: auto
+                bottom: -35px
+                animation: fadeInDownup 5s linear infinite
+                z-index: 1
+                background-size: contain
+                @media only screen and (min-width:992px)
+                    width: 70px
+                    height: 70px
+            .imgBox
+                width: 100%
+                border-radius: 25px
+                overflow: hidden
+                position: relative
+                will-change: transform
+                @media only screen and (min-width:468px)
+                    border-radius: 50px
+                &::before
+                    content: ""
+                    position: absolute
+                    left: -50px
+                    top: -50px
+                    width: 250px
+                    height: 250px
+                    background: #e962b5
+                    filter: blur(150px)
+                    z-index: 10
+                &::after
+                    content: ""
+                    position: absolute
+                    right: -50px
+                    bottom: -50px
+                    width: 350px
+                    height: 250px
+                    background: #a6a6ff
+                    opacity: .80
+                    filter: blur(100px)
+                    z-index: 10
+                &:hover
+                    transition: all 0.5s
+                    img
+                        transform: scale(1.1)
+                .bgGra
+                    width: 100%
+                    height: 100%
+                    position: absolute
+                    z-index: 1
+                    top: 0
+                    left: 0
+                    background: rgb(247,162,214)
+                    background: linear-gradient(142deg, rgba(247,162,214,1) 0%, rgba(247,162,214,0) 40%, rgba(162,172,247,0) 75%, rgba(162,172,247,0.8) 100%)
+                img
+                    @include imgFit
+                    transition: all 0.5s
+                .ico
+                    position: absolute
+                    bottom: 0
+                    width: 145px
+                    height: 145px
+                    right: 5px
+                    margin: auto
+                    bottom: -25px
+                    background-size: contain
+                    z-index: 1000
+                    @media only screen and (min-width:468px)
+                        width: 250px
+                        height: 220px
+                        right: -31px
+                        bottom: -10px
+                    img
+                        width: auto
+                        height: auto
+
+.breadCrumb
+    position: absolute
+    top: 10px
+    @media only screen and (min-width: 768px)
+        top: 20px
+    ul
+        display: flex
+        align-items: center
+        li
+            position: relative
+            display: flex
+            align-items: center
+            &:last-child
+                a
+                    color: $black
+                    pointer-events: none
+            &:not(:last-of-type)
+                &::after
+                    content: ">"
+                    font-size: 14px
+                    color: #000000
+                    font-weight: 400
+                    margin: 0px 10px
+                    position: relative
+                    top: 2px
+                    bottom: 0
+            a
+                font-size: 14px
+                color: #000000
+                font-weight: 400
+                text-transform: capitalize
+                width: fit-content
+                .icon
+                    svg
+                        width: 14px
+                        height: 14px
+                        fill: $black
+            &:not(:last-of-type)
+                a
+                    &:hover
+                        color: $basecolor2
+                        .icon
+                            svg
+                                fill: $basecolor2
+// HEADINGS
+
+// BUTTON STYLE
+.hoveranim
+    display: flex
+    align-items: center
+    justify-content: center
+    position: relative
+    overflow: hidden
+    &::before
+        content: ''
+        position: absolute
+        z-index: 0
+        top: 0
+        bottom: 0
+        width: 100%
+        background: $basecolor
+        -webkit-transform: scaleX(0)
+        -ms-transform: scaleX(0)
+        transform: scaleX(0)
+        -webkit-transition: -webkit-transform 0.3s ease
+        transition: -webkit-transform 0.3s ease
+        transition: transform 0.3s ease
+        transition: transform 0.3s ease, -webkit-transform 0.3s ease
+        left: 0
+        -webkit-transform-origin: right
+        -ms-transform-origin: right
+        transform-origin: right
+    span
+        position: relative
+        z-index: 1
+    &:hover
+        color: #fff
+        &::before
+            -webkit-transform-origin: left
+            -ms-transform-origin: left
+            transform-origin: left
+            -webkit-transform: scaleX(1)
+            -ms-transform: scaleX(1)
+            transform: scaleX(1)
+        span
+            color: $white
+.custom_container
+    width: 100%
+    padding-right: 15px
+    padding-left: 15px
+    margin-right: auto
+    margin-left: auto
+    @media (max-width: 992px) and (min-width: 768px)
+        max-width: 95%
+    @media only screen and ( min-width: 992px )
+        margin: 0 0 0 auto
+        // margin-right: 0
+        // max-width: max-content
+        padding-right: 0
+    @media only screen and ( min-width: 992px )
+        width: calc(100% - ((100% - 1050px)/ 2))
+    @media only screen and ( min-width: 1200px )
+        width: calc(100% - ((100% - 1180px)/ 2))
+    @media only screen and ( min-width: 1441px )
+        width: calc(100% - ((100% - 1350px)/ 2))
+    @media only screen and ( min-width: 1551px )
+        width: calc(100% - ((100% - 1490px)/ 2))
+.owl-dots
+    display: flex
+    align-items: center
+    justify-content: center
+    margin-top: 30px
+    @media only screen and (min-width: 468px)
+        margin-top: 40px
+    @media only screen and (min-width: 1200px)
+        margin-top: 60px
+    button
+        border-radius: 50%
+        background: rgb(255, 255, 255) !important
+        opacity: 0.5
+        transition: all .3s
+        font-size: 0
+        padding: 0
+        outline: none
+        box-shadow: none
+        margin: 0 8px
+        width: 6px
+        height: 6px
+        border: 4px solid #d0d0d0 !important
+        @media only screen and (min-width: 468px)
+            margin: 0 11px
+            width: 10px
+            height: 10px
+        @media only screen and (min-width: 768px)
+            width: 18px
+            height: 18px
+
+        &.active
+            background: $white !important
+            opacity: 1
+            border: 4px solid #910202 !important
+
+.owl-nav
+    display: flex
+    align-items: center
+    justify-content: center
+    button
+        opacity: 1
+        width: 12px
+        height: 22px
+        padding: 0
+        margin: 0
+        font-size: 0
+        transition: all .3s
+        display: block
+        outline: none
+        outline-offset: none
+        position: absolute
+        top: 50%
+        z-index: 2
+        transform: translateY(-50%)
+        span
+            display: none
+        &.owl-prev
+            left: -45px
+            background: url( "data:image/svg+xml,%3Csvg fill='%23405a6e' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240.2 448.2'%3E%3Cpath d='M4.7,212.7l208-208c6.2-6.3,16.4-6.3,22.6-0.1c0,0,0.1,0.1,0.1,0.1c6.3,6.2,6.3,16.4,0.1,22.6c0,0-0.1,0.1-0.1,0.1L38.7,224.1l196.8,196.6c6.3,6.3,6.3,16.4,0,22.7s-16.4,6.3-22.7,0l-208-208C-1.5,229.2-1.6,219.1,4.7,212.7C4.7,212.8,4.7,212.8,4.7,212.7z'/%3E%3C/svg%3E" ) no-repeat center !important
+        &.owl-next
+            right: -45px
+            background: url( "data:image/svg+xml,%3Csvg fill='%23405a6e' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240.2 448.2'%3E%3Cpath d='M235.5,235.4l-208,208c-6.2,6.3-16.4,6.3-22.6,0.1c0,0-0.1-0.1-0.1-0.1c-6.3-6.2-6.3-16.4-0.1-22.6c0,0,0.1-0.1,0.1-0.1l196.8-196.6L4.7,27.4c-6.3-6.3-6.3-16.4,0-22.7s16.4-6.3,22.7,0l208,208C241.7,218.9,241.8,229.1,235.5,235.4C235.5,235.4,235.5,235.4,235.5,235.4z'/%3E%3C/svg%3E" ) no-repeat center !important
+// INNER PAGE 
+.mainHead
+    margin-bottom: 15px
+    position: relative
+    width: fit-content
+    margin-bottom: 40px
+    @media only screen and (min-width:992px)
+        margin-bottom: 50px
+    &.center
+        text-align: center
+        margin: 0 auto 50px
+        &:after
+            position: absolute
+            content: ''
+            left: 0
+            right: 0
+            bottom: -25px
+            margin: auto
+            width: 50px
+            height: 4px
+            background: $basecolor
+
+    &:after
+        position: absolute
+        content: ''
+        left: 0
+        bottom: -15px
+        margin: auto
+        width: 50px
+        height: 4px
+        background: $basecolor
+
+    .subT
+        font-size: 14px
+        font-weight: 500
+        color: #000000
+        text-transform: capitalize
+        @media only screen and (min-width:568px)
+            font-size: 15px
+        @media only screen and (min-width:768px)
+            font-size: 17px
+            margin-bottom: 25px
+        @media only screen and (min-width:992px)
+            font-size: 18px
+        &.white
+            color: $white
+
+    .mainTitle
+        font-size: 24px
+        font-weight: 600
+        text-transform: capitalize
+        color: #000000
+        margin-bottom: 10px
+        line-height: 29px
+        @media only screen and (min-width:768px)
+            font-size: 26px
+            line-height: 31px
+        @media only screen and (min-width:1200px)
+            font-size: 34px
+            line-height: 39px
+            margin-bottom: 10px
+        @media only screen and (min-width:1351px)
+            font-size: 38px
+            line-height: 43px
+        @media only screen and (min-width:1551px)
+            font-size: 45px
+            line-height: 50px
+        br
+            @media only screen and (max-width:992px)
+                display: none
+        strong
+            font-weight: 500
+            color: $basecolor2
+        &.white
+            color: $white
+
+.learmore
+    display: block
+    width: fit-content
+    padding: 10px 15px
+    border-radius: 6px
+    background: $basecolor2
+    @media only screen and (min-width:992px)
+        padding: 15px 25px
+
+    span
+        color: $white
+.shape
+    position: absolute
+    top: 0
+    left: 31%
+    margin: auto
+    width: fit-content
+    pointer-events: none
+    z-index: -1
+    transition: .5s all
+    @media only screen and (max-width: 768px)
+        display: none
+
+.shape1
+    position: absolute
+    bottom: -190px
+    left: 0
+    margin: auto
+    width: fit-content
+    pointer-events: none
+    z-index: -1
+
+.shape2
+    position: absolute
+    pointer-events: none
+    top: 10%
+    left: 2%
+    margin: auto
+    width: fit-content
+    z-index: -1
+    animation: EqIconanim 10s linear infinite
+.shape3
+    position: absolute
+    bottom: 10px
+    left: 10px
+    margin: auto
+    width: fit-content
+    z-index: -1
+    pointer-events: none
+    animation: EqIconanim 10s linear infinite
+    @media only screen and (min-width: 992px)
+        bottom: 40px
+        left: 40px
+.shape13
+    position: absolute
+    bottom: 10px
+    left: 10px
+    margin: auto
+    width: fit-content
+    z-index: -1
+    pointer-events: none
+    animation: rotating 5s linear infinite
+    @media only screen and (min-width: 992px)
+        bottom: 40px
+        left: 40px
+.shape4
+    position: absolute
+    bottom: 40px
+    right: 0
+    margin: auto
+    width: fit-content
+    z-index: -1
+    pointer-events: none
+    animation: fadeInDownup 5s linear infinite
+
+.square
+    width: 50px
+    height: 50px
+    background: rgba(240,70,174,0.52)
+    border-radius: 20px
+    position: absolute
+    left: -180px
+    will-change: transform
+    right: 0
+    will-change: transform
+    margin: auto
+    top: 130px
+    pointer-events: none
+    animation: aniInHoriz 30s linear infinite
+    @media only screen and (max-width: 992px)
+        display: none
+.square1
+    width: 25px
+    height: 25px
+    background: rgba(70, 89, 240,0.2)
+    border-radius: 8px
+    position: absolute
+    left: -250px
+    right: 0
+    margin: auto
+    top: 225px
+    will-change: transform
+    pointer-events: none
+    animation: aniInHoriz 25s linear infinite
+.square2
+    width: 35px
+    height: 35px
+    background: rgba(240, 70, 174,0.2)
+    border-radius: 8px
+    position: absolute
+    left: -50px
+    right: 0
+    margin: auto
+    will-change: transform
+    top: 200px
+    pointer-events: none
+    animation: aniInHoriz 35s linear infinite
+    @media only screen and (max-width: 992px)
+        display: none
+.square3
+    width: 35px
+    height: 35px
+    background: rgba(152, 175, 70, 0.5)
+    border-radius: 8px
+    position: absolute
+    left: -260px
+    will-change: transform
+    right: 0
+    margin: auto
+    bottom: 160px
+    pointer-events: none
+    animation: scale-upOne 10s linear infinite
+.square4
+    width: 32px
+    height: 32px
+    background: rgba(70, 137, 240,0.2)
+    border-radius: 8px
+    position: absolute
+    left: -130px
+    right: 0
+    margin: auto
+    will-change: transform
+    bottom: 120px
+    pointer-events: none
+    animation: fadeInDownup 5s linear infinite
+    @media only screen and (max-width: 992px)
+        display: none
+.square5
+    width: 50px
+    height: 50px
+    background: rgba(175, 70, 134,0.2)
+    border-radius: 8px
+    position: absolute
+    right: 285px
+    margin: auto
+    will-change: transform
+    top: 55px
+    pointer-events: none
+    animation: scale-upOne 15s linear infinite
+    @media only screen and (max-width: 992px)
+        display: none
+.square6
+    width: 32px
+    height: 32px
+    background: rgba(240, 130, 70,0.2)
+    border-radius: 8px
+    position: absolute
+    right: 250px
+    margin: auto
+    top: 10px
+    pointer-events: none
+    animation: scale-upOne 10s linear infinite
+    @media only screen and (max-width: 992px)
+        display: none
+.square7
+    width: 25px
+    height: 25px
+    background: rgba(240, 79, 70,0.2)
+    border-radius: 8px
+    will-change: transform
+    position: absolute
+    right: 160px
+    margin: auto
+    top: 65px
+    pointer-events: none
+    animation: animationFramesUp 15s linear infinite
+    @media only screen and (max-width: 992px)
+        display: none
+.circle
+    position: absolute
+    bottom: 70px
+    content: ''
+    left: 40%
+    width: 25px
+    height: 25px
+    border-radius: 50%
+    pointer-events: none
+    border: 4px solid #f2f2f2
+    animation: animationFramesUp 15s linear infinite
+.circle1
+    position: absolute
+    left: 150px
+    top: 25%
+    animation: animationFramesUp 15s linear infinite
+.bgShape
+    position: absolute
+    top: 40%
+    z-index: -1
+    &.rgt
+        right: 0
+    .itemWrap
+        width: 100%
+        height: 100%
+        position: relative
+        .elementSquare
+            background: rgba(240, 70, 174, 0.5)
+            border-radius: 15px
+            animation: aniInDown 30s linear infinite
+            will-change: transform
+            &.lg
+                width: 50px
+                height: 50px
+                position: absolute
+                right: 20px
+                top: 28%
+            &.sm
+                width: 35px
+                height: 35px
+                background: rgba(240, 70, 174, 0.10)
+                border-radius: 8px
+                position: absolute
+                right: 80px
+                top: 20%
+        .bgGra
+            background-color: rgba(240, 70, 174, 0.1)
+            width: 360px
+            height: 600px
+            border-radius: 50% 0 0 50%
+            filter: blur(80px)
+    &.lft
+        left: 0
+        transform: scale(-1)
+        .elementSquare
+            background-color: rgba(150, 160, 246, 1)
+            border-radius: 15px
+            &.lg
+                right: 20px
+                top: 28%
+            &.sm
+                background-color: rgba(218, 252, 231, 1)
+                width: 35px
+                height: 35px
+                border-radius: 8px
+                position: absolute
+                right: 80px
+                top: 15%
+                &.child1
+                    top: 20%
+                    right: -20px
+                    background-color: rgba(150, 160, 246, 0.20)
+        .bgGra
+            background-color: rgba(150, 160, 246, 0.15)
+.inrSubBnr
+    height: 150px
+    position: relative
+    display: none
+    @media only screen and (min-width: 576px)
+        display: block
+    .shape2
+        width: 136px
+        height: 55px
+        left: auto
+        right: 10%
+.blogCard
+    margin-bottom: 20px
+    padding: 0
+    @media only screen and (min-width: 576px)
+        padding: 10px
+    @media only screen and (min-width: 992px)
+        padding: 0
+        margin-bottom: 30px
+    .bImg
+        height: 240px
+        margin-bottom: 12px
+        border-radius: 30px
+        overflow: hidden
+        @media only screen and (min-width: 576px)
+            margin-bottom: 20px
+        @media only screen and (min-width: 992px)
+            height: 340px
+            margin-bottom: 40px
+        img
+            @include imgFit
+            transition: .4s all
+    .bCnt
+        .bTle
+            color: #231f20
+            font-size: 18px
+            font-weight: 600
+            margin-bottom: 5px
+            @media only screen and (min-width: 992px)
+                font-size: 22px
+                margin-bottom: 10px
+        .bPostInfo
+            margin-bottom: 4px
+            color: #676767
+            @media only screen and (min-width: 992px)
+                margin-bottom: 15px
+        .bDisc, p
+            color: #676767
+            display: block
+            display: -webkit-box
+            margin-bottom: 5px
+            @media only screen and (min-width: 576px)
+                margin-bottom: 10px
+            @media only screen and (min-width: 992px)
+                margin-bottom: 20px
+        .bBtnWrap
+            .vMoreBtn
+                font-size: 14px
+                text-transform: uppercase
+                color: $black
+                font-weight: 500
+                -webkit-transition: all 0.4s ease
+                -moz-transition: all 0.4s ease
+                -ms-transition: all 0.4s ease
+                -o-transition: all 0.4s ease
+                transition: all 0.4s ease
+                @media only screen and (min-width: 992px)
+                    font-size: 16px
+                &:hover
+                    color: $basecolor
+
+.hoverImg
+    img.effectImg
+        -webkit-transition: all 0.4s ease
+        -moz-transition: all 0.4s ease
+        -ms-transition: all 0.4s ease
+        -o-transition: all 0.4s ease
+        transition: all 0.4s ease
+    &:hover
+        img.effectImg
+            -webkit-transform-origin: center
+            -ms-transform-origin: center
+            transform-origin: center
+            -webkit-transform: scale(1.1)
+            -ms-transform: scale(1.1)
+            transform: scale(1.1)
+
+#anouncementmodal
+    background: rgba(0, 0, 0, .40)
+    .modal-dialog
+        max-width: 750px
+        top: 50%
+        margin: auto
+        transform: translateY(-50%)
+        .modal-header
+            position: absolute
+            top: -5px
+            right: -5px
+            z-index: 999
+            background: transparent
+            border: none
+            button
+                background: transparent
+                border: none
+            .icon
+                position: relative
+                z-index: 1
+                svg
+                    width: 40px
+                    height: 40px
+                    fill: #ffffff
+        .modal-body
+            padding: 0
+        .imgBox
+            width: 100%
+            height: 100%
+            img
+                @include imgFit

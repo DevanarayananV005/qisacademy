@@ -1,0 +1,319 @@
+//PLUGIN
+.owl-carousel
+    .owl-stage
+        display: flex
+
+// CUSTOME SELECT
+.CustomeSelect
+    position: relative
+    select
+        display: none
+    .SelectSelected
+        cursor: pointer
+        -webkit-user-select: none
+        -moz-user-select: none
+        -ms-user-select: none
+        user-select: none
+        display: flex
+        align-items: center
+        position: relative
+        &::after
+            content: ""
+            background: url( "../images/arrow.svg" ) no-repeat center !important
+            position: absolute
+            right: 10px
+            top: 50%
+            transform: translateY(-50%)
+            width: 10px
+            height: 6px
+    .SelectItems
+        position: absolute
+        top: calc(100% - 10px)
+        left: 0
+        right: 0
+        z-index: 2
+        max-height: 200px
+        overflow-y: auto
+        background: #f3f3f3
+        border: none
+        border-bottom: 1px solid #00000050
+        box-sizing: border-box
+        display: block
+        width: 100%
+        border-radius: 0px
+        will-change: transform
+        font-weight: 300
+        >*
+            cursor: pointer
+            transition: all .3s
+            font-size: 12px
+            padding: 5px 10px
+            color: #263948
+            @media only screen and (min-width: 468px)
+                font-size: 14px
+            &:not(:last-of-type)
+                border-bottom: 1px solid rgb(211, 232, 231)
+            &:hover
+                background: $basecolor2
+                color: #fff
+            &.SameAsSelected
+                background: $basecolor2
+                color: #fff
+        &.SelectHide
+            display: none
+// SELECT2
+.select2Wrpr
+    position: relative
+    select
+        display: none
+.select2
+    width: 100% !important
+    position: relative
+    display: block
+    .selection
+        width: 100%
+        cursor: pointer
+        -webkit-user-select: none
+        -moz-user-select: none
+        -ms-user-select: none
+        user-select: none
+        display: flex
+        align-items: center
+        position: relative
+        &::after
+            content: ""
+            background: url( "data:image/svg+xml,%3Csvg fill='%23000000' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 492 289'%3E%3Cpath d='M246.1,191.9L62,7.9C57,2.8,50.2,0,43,0c-7.2,0-14,2.8-19,7.9L7.9,24C2.8,29,0,35.8,0,43s2.8,14,7.9,19L227,281.2c5.1,5.1,11.9,7.9,19.1,7.8c7.2,0,14-2.8,19.1-7.8L484.1,62.2c5.1-5.1,7.9-11.8,7.9-19c0-7.2-2.8-14-7.9-19L468,8.1c-10.5-10.5-27.6-10.5-38.1,0L246.1,191.9z'/%3E%3C/svg%3E" ) no-repeat center !important
+            position: absolute
+            right: 10px
+            top: 50%
+            transform: translateY(-50%)
+            width: 10px
+            height: 6px
+    .select2-selection
+        display: flex
+        align-items: center
+        border: none
+        height: 43px
+        width: 100%
+        border-radius: 0
+        will-change: transform
+        background: transparent
+        transition: all .3s
+        font-size: 12px
+        padding: 5px 10px
+        color: #263948
+        @media only screen and (min-width: 468px)
+            font-size: 13px
+            height: 45px
+        @media only screen and (min-width: 992px)
+            padding: 5px 20px
+        @media only screen and (min-width: 1551px)
+            font-size: 14px
+            height: 50px
+        textarea
+            width: 100%
+            display: flex
+            align-content: center
+            margin-top: 0px
+            margin-bottom: 0px
+        &.select2-selection--multiple
+            cursor: text
+            box-sizing: border-box
+            user-select: none
+            -webkit-user-select: none
+            overflow-x: auto
+            display: flex
+            padding: 3px 10px
+            @media only screen and (min-width: 992px)
+                padding: 5px 20px
+            textarea
+                height: 100%
+                resize: none
+                overflow: hidden
+                padding: 10px 0
+            .select2-selection__choice
+                border: 1px solid #ffff
+                border-radius: 5px
+                will-change: transform
+                background-color: #f7fffe
+                color: #263948
+                box-sizing: border-box
+                display: inline-block
+                margin-left: 5px
+                margin-top: 5px
+                padding: 4px 9px
+                padding-left: 20px
+                position: relative
+                max-width: 100%
+                overflow: hidden
+                text-overflow: ellipsis
+                vertical-align: bottom
+                white-space: nowrap
+                font-size: 12px
+                @media only screen and (min-width: 468px)
+                    font-size: 14px
+                .select2-selection__choice__remove
+                    background-color: transparent
+                    border: none
+                    border-right: 1px solid #d3e8e7
+                    color: #999
+                    cursor: pointer
+                    font-size: 13px
+                    font-weight: bold
+                    padding: 0 4px
+                    position: absolute
+                    left: 0
+                    top: 0
+                    width: 20px
+                    height: 100%
+                .select2-selection__choice__display
+                    padding-left: 5px
+.select2-dropdown
+    position: absolute
+    left: 0
+    z-index: 2
+    background: #f3f3f3
+    border: 1px solid $white
+    box-sizing: border-box
+    display: block
+    width: 100%
+    border-radius: 0px !important
+    will-change: transform
+    border-bottom-right-radius: 0px
+    box-sizing: border-box
+    left: -100000px
+    .select2-search--dropdown
+        display: block
+        padding: 4px
+        &.select2-search--hide
+            display: none
+        .select2-search__field
+            padding: 4px
+            width: 100%
+            box-sizing: border-box
+            // border: 1px solid rgb(211, 232, 231)
+    .select2-results
+        display: block
+    .select2-results__options
+        list-style: none
+        margin: 0
+        padding: 0
+        max-height: 200px
+        overflow-y: auto
+        .select2-results__option
+            user-select: none
+            -webkit-user-select: none
+            ursor: pointer
+            transition: all .3s
+            font-size: 12px
+            padding: 5px 10px
+            color: #263948
+            @media only screen and (min-width: 468px)
+                font-size: 13px
+            @media only screen and (min-width: 992px)
+                padding: 10px 20px
+            @media only screen and (min-width: 1551px)
+                font-size: 14px
+            &:hover
+                background: $basecolor2
+                color: #fff
+            &.select2-results__option--selected
+                background: $basecolor2
+                color: #fff
+            &:not(:last-of-type)
+                border-bottom: 1px solid $white
+            &.select2-results__option--disabled
+                background: none
+                color: #999
+        &[aria-multiselectable="true"]
+            border-radius: 12px
+            will-change: transform
+            background-color: rgb(255, 255, 255)
+            box-shadow: -6.889px 11.025px 136px 0px rgba(1, 1, 1, 0.07)
+            padding: 12px 8px
+            @media only screen and (min-width: 468px)
+                padding: 20px 13px
+            .select2-results__option
+                padding: 8px 12px
+                position: relative
+                border: none
+                padding-left: 35px
+                border-radius: 0px
+                will-change: transform
+                @media only screen and (min-width: 468px)
+                    border-radius: 10px
+                    padding-left: 42px
+                &::before
+                    content: ""
+                    position: absolute
+                    border: 1px solid rgb(211, 232, 231)
+                    border-radius: 5px
+                    will-change: transform
+                    background-color: rgb(255, 255, 255)
+                    top: 50%
+                    transform: translateY(-50%)
+                    left: 8px
+                    width: 20px
+                    height: 20px
+                    @media only screen and (min-width: 468px)
+                        width: 22px
+                        height: 22px
+                        left: 12px
+                &::after
+                    content: ""
+                    background: url( "data:image/svg+xml,%3Csvg fill='%23ffffff' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 449 355.1'%3E%3Cpath d='M163,355.1c-0.6,0-1.3-0.1-1.9-0.2c-1.9-0.4-3.7-1.3-5.1-2.7L2.9,199.1c-3.8-3.8-3.8-10.1,0-13.9c0,0,0,0,0,0l59.3-59.3c3.8-3.8,10.1-3.8,13.9,0l86.9,86.9L372.9,2.9c3.8-3.8,10.1-3.8,13.9,0c0,0,0,0,0,0l59.3,59.3c3.8,3.8,3.8,10.1,0,13.9c0,0,0,0,0,0L170,352.3C168.1,354.1,165.6,355.1,163,355.1z'/%3E%3C/svg%3E" ) no-repeat center !important
+                    position: absolute
+                    top: 50%
+                    transform: translateY(-50%)
+                    left: 8px
+                    width: 20px
+                    height: 20px
+                    background-size: 9px !important
+                    @media only screen and (min-width: 468px)
+                        background-size: 12px !important
+                        width: 22px
+                        height: 22px
+                        left: 12px
+                &:hover
+                    background-color: rgb(227, 249, 248)
+                    color: #263948
+                &.select2-results__option--selected
+                    color: #263948
+                    background-color: rgb(255, 255, 255)
+                    &:hover
+                        background-color: rgb(227, 249, 248)
+                        color: #263948
+                    &::before
+                        background-color: rgb(0, 195, 184)
+
+    &.select2-dropdown--below
+        border-top: none
+        border-top-left-radius: 0
+        border-top-right-radius: 0
+    &.select2-dropdown--above
+        border-bottom: none
+        border-bottom-left-radius: 0
+        border-bottom-right-radius: 0
+.select2-container--open
+    .select2-dropdown
+        left: 0
+        z-index: 9999
+    // .selection
+
+// JARALLAX
+.jarallax
+    position: relative
+    z-index: 0
+    .jarallax-img
+        position: absolute
+        object-fit: cover
+        left: 0
+        top: 0
+        z-index: 0
+        width: 100%
+        height: 100%
+        user-select: none
+        pointer-events: none
+    .container
+        position: relative
+        z-index: 1

@@ -1,0 +1,558 @@
+// ██╗███╗░░██╗████████╗███████╗██████╗░░██████╗███╗░░░███╗░█████╗░██████╗░████████╗
+// ██║████╗░██║╚══██╔══╝██╔════╝██╔══██╗██╔════╝████╗░████║██╔══██╗██╔══██╗╚══██╔══╝
+// ██║██╔██╗██║░░░██║░░░█████╗░░██████╔╝╚█████╗░██╔████╔██║███████║██████╔╝░░░██║░░░
+// ██║██║╚████║░░░██║░░░██╔══╝░░██╔══██╗░╚═══██╗██║╚██╔╝██║██╔══██║██╔══██╗░░░██║░░░
+// ██║██║░╚███║░░░██║░░░███████╗██║░░██║██████╔╝██║░╚═╝░██║██║░░██║██║░░██║░░░██║░░░
+// ╚═╝╚═╝░░╚══╝░░░╚═╝░░░╚══════╝╚═╝░░╚═╝╚═════╝░╚═╝░░░░░╚═╝╚═╝░░╚═╝╚═╝░░╚═╝░░░╚═╝░░░
+/*!
+ * Disigned & Developed by Intersmart Solutions (https://intersmartsolution.com)
+ * Copyright 2011-2023 Intersmart Solutions pvt LTD.
+ */
+
+.appointPopup
+    .modal-dialog
+        max-width: 986px
+        margin: auto
+        .modal-content
+            border-radius: 30px
+            border: 0
+            box-shadow: 0px 3px 50px 0px rgba(0, 0, 0, 0.8)
+            padding: 45px 25px 55px 
+            @media screen and (min-width: 575px)
+                padding: 50px 35px 65px 
+            @media screen and (min-width: 992px)
+                padding: 55px 45px 75px 
+            @media screen and (min-width: 1200px)
+                padding: 65px 95px 90px 
+            .modal-header
+                justify-content: center
+                border-bottom: 0
+                padding: 0
+                margin-bottom: 25px
+                position: relative
+                @media screen and (min-width: 575px)
+                    margin-bottom: 30px
+                @media screen and (min-width: 992px)
+                    margin-bottom: 35px
+                @media screen and (min-width: 1200px)
+                    margin-bottom: 40px
+                .modal-title
+                    font-size: 20px
+                    line-height: 22px
+                    font-weight: 600
+                    text-align: center
+                    color: $black
+                    @media screen and (min-width: 468px)
+                        font-size: 22px
+                        line-height: 28px
+                    @media screen and (min-width: 575px)
+                        font-size: 24px
+                        line-height: 32px
+                    @media screen and (min-width: 768px)
+                        font-size: 26px
+                        line-height: 34px
+                    @media screen and (min-width: 992px)
+                        font-size: 29px
+                        line-height: 38px
+                    @media screen and (min-width: 1200px)
+                        font-size: 32px
+                        line-height: 40px
+                    @media screen and (min-width: 1441px)
+                        font-size: 35px
+                        line-height: 59px
+                .btn-close
+                    transition: 0.4s all
+                    padding: 0  
+                    @media screen and (min-width: 992px)
+                        position: absolute
+                        top: 50%
+                        right: 10px
+                    &:focus
+                        box-shadow: none
+            .modal-body
+                padding: 0
+                form
+                    .row    
+                        margin: -10px 0
+                        @media only screen and (min-width: 768px)
+                            margin: -15px -40px
+                        &>*
+                            padding: 10px 0
+                            @media only screen and (min-width: 768px)
+                                padding: 15px 40px
+                    .form-control
+                        margin-bottom: 0
+                        font-size: 14px
+                        border: none
+                        border-bottom: 1px solid #7D7D7D
+                        font-weight: 300
+                        color: $black
+                        border-radius: 0
+                        padding-left: 0
+                        transition: all 0.5s
+                        height: 40px
+                        @media only screen and (min-width: 468px)
+                            font-size: 15px
+                        @media only screen and (min-width: 575px)
+                            font-size: 16px
+                            height: 45px
+                        @media only screen and (min-width: 992px)
+                            font-size: 17px
+                            height: 50px
+                        @media only screen and (min-width: 1200px)
+                            font-size: 18px
+                            height: 60px
+                        &::placeholder
+                            color: #000000
+                        &:focus
+                            border-bottom: 1px solid $basecolor2
+                            &::placeholder
+                                color: $basecolor2
+                    .calender
+                        position: relative
+                        .icon
+                            position: absolute
+                            top: 50%
+                            right: 0
+                            transform: translate( 0 , -50% )
+                            pointer-events: none
+                    .CustomeSelect 
+                        padding: 0
+                        .SelectSelected
+                            border: 0
+                            background: transparent
+                            padding: 0
+                            font-size: 14px
+                            color: $black
+                            @media only screen and (min-width: 468px)
+                                font-size: 15px
+                            @media only screen and (min-width: 575px)
+                                font-size: 16px
+                            @media only screen and (min-width: 992px)
+                                font-size: 17px
+                            @media only screen and (min-width: 1200px)
+                                font-size: 18px
+                            &::after
+                                right: 0
+                                opacity: 0.5
+                    .btn-submit
+                        display: flex
+                        align-items: center
+                        justify-content: center
+                        width: fit-content
+                        padding: 30px 80px
+                        background: $basecolor
+                        color: #000000
+                        border: none
+                        font-size: 13px
+                        text-transform: uppercase
+                        font-weight: 400
+                        transition: all 0.3s ease 
+                        margin: auto
+                        border-radius: 18px
+                        font-weight: 500
+                        margin-top: 15px
+                        @media only screen and (min-width: 468px)
+                            font-size: 14px
+                        @media only screen and (min-width: 575px)
+                            font-size: 15px
+                            margin-top: 25px
+                        @media only screen and (min-width: 1200px)
+                            font-size: 16px
+                            margin-top: 35px
+                        @media only screen and (max-width: 575px)
+                            width: 100%
+                            height: 52px
+                            padding: 0
+                        &:hover
+                            transition: all 0.3s ease
+                            letter-spacing: 1px
+                            span 
+                                color: $white
+                                svg
+                                    fill: $white  
+
+.confirmPopup
+    .modal-dialog
+        max-width: 732px
+        margin: auto
+        .modal-content
+            padding: 50px 20px 65px 
+            border-radius: 30px
+            border: 0
+            box-shadow: 0px 3px 50px 0px rgba(0, 0, 0, 0.8)
+            @media only screen and (min-width: 468px)
+                padding: 65px 25px 80px 
+            @media only screen and (min-width: 992px)
+                padding: 85px 30px 90px 
+            .modal-body
+                padding: 0
+                text-align: center
+                .tick
+                    width: 55px
+                    height: 55px
+                    margin: auto
+                    margin-bottom: 15px
+                    @media only screen and (min-width: 468px)
+                        width: 64px
+                        height: 64px
+                    @media only screen and (min-width: 768px)
+                        width: 73px
+                        height: 73px
+                        margin-bottom: 20px
+                    @media only screen and (min-width: 992px)
+                        width: 81px
+                        height: 81px
+                        margin-bottom: 25px
+                .title
+                    font-size: 22px
+                    font-weight: 600
+                    color: #3E9B12
+                    margin-bottom: 5px
+                    @media only screen and (min-width: 468px)
+                        font-size: 24px
+                    @media only screen and (min-width: 575px)
+                        font-size: 26px
+                    @media only screen and (min-width: 768px)
+                        font-size: 28px
+                        margin-bottom: 8px
+                    @media only screen and (min-width: 992px)
+                        font-size: 30px
+                    @media only screen and (min-width: 1200px)
+                        font-size: 32px
+                        margin-bottom: 10px
+                    @media only screen and (min-width: 1441px)
+                        font-size: 35px
+                        margin-bottom: 10px
+                .subTitle
+                    font-size: 20px
+                    font-weight: 400
+                    color: $black
+                    @media only screen and (min-width: 468px)
+                        font-size: 22px
+                    @media only screen and (min-width: 575px)
+                        font-size: 24px
+                    @media only screen and (min-width: 768px)
+                        font-size: 26px
+                    @media only screen and (min-width: 992px)
+                        font-size: 30px
+                    @media only screen and (min-width: 1200px)
+                        font-size: 32px
+                    @media only screen and (min-width: 1441px)
+                        font-size: 35px
+
+
+.booknowPopup
+    overflow: hidden
+    .modal-dialog
+        max-width: 1240px
+        .modal-content
+            border-radius: 30px
+            border: 0
+            box-shadow: 0px 3px 50px 0px rgba(0, 0, 0, 0.8)
+            padding: 30px 20px 35px 
+            @media screen and (min-width: 575px)
+                padding: 50px 35px 45px 
+            @media screen and (min-width: 992px)
+                padding: 55px 45px 75px 
+            @media screen and (min-width: 1200px)
+                padding: 20px 30px 35px 
+            @media only screen and (max-width: 992px)
+                height: 100vh
+            .modal-header
+                justify-content: center
+                border-bottom: 0
+                padding: 0
+                margin-bottom: 25px
+                position: relative
+                @media screen and (min-width: 575px)
+                    margin-bottom: 30px
+                @media screen and (min-width: 992px)
+                    margin-bottom: 35px
+                @media screen and (min-width: 1200px)
+                    margin-bottom: 40px
+                .modal-title
+                    font-size: 20px
+                    line-height: 22px
+                    font-weight: 600
+                    text-align: center
+                    color: $black
+                    @media screen and (min-width: 468px)
+                        font-size: 22px
+                        line-height: 28px
+                    @media screen and (min-width: 575px)
+                        font-size: 24px
+                        line-height: 32px
+                    @media screen and (min-width: 768px)
+                        font-size: 26px
+                        line-height: 34px
+                    @media screen and (min-width: 992px)
+                        font-size: 29px
+                        line-height: 38px
+                    @media screen and (min-width: 1200px)
+                        font-size: 32px
+                        line-height: 40px
+                    @media screen and (min-width: 1441px)
+                        font-size: 35px
+                        line-height: 59px
+                .btn-close
+                    transition: 0.4s all
+                    padding: 0  
+                    @media screen and (min-width: 992px)
+                        position: absolute
+                        top: 50%
+                        right: 10px
+                    &:focus
+                        box-shadow: none
+            .modal-body
+                padding: 0
+                margin-right: -10px
+                padding-right: 10px
+                height: 550px
+                overflow-y: scroll
+                &>*
+                    &:not(:last-of-type)
+                        margin-bottom: 18px                        
+                .contentsBox
+                    border-radius: 20px
+                    overflow: hidden
+                    @media only screen and (min-width: 575px)
+                        border-radius: 30px
+                    .head
+                        background-color: #E4E7F2
+                        display: flex
+                        justify-content: center
+                        align-items: center
+                        height: 55px
+                        @media only screen and (min-width: 575px)
+                            height: 60px
+                        @media only screen and (min-width: 768px)
+                            height: 65px
+                        @media only screen and (min-width: 1200px)
+                            height: 70px
+                        .title
+                            font-size: 18px
+                            font-weight: 500
+                            color: $black
+                            @media only screen and (min-width: 468px)
+                                font-size: 20px
+                            @media only screen and (min-width: 575px)
+                                font-size: 22px
+                            @media only screen and (min-width: 768px)
+                                font-size: 23px
+                            @media only screen and (min-width: 992px)
+                                font-size: 24px
+                            @media only screen and (min-width: 1200px)
+                                font-size: 25px
+                    .body
+                        background-color: #F2F3F7
+                        padding: 35px 25px
+                        @media only screen and (min-width: 575px)
+                            padding: 50px 45px
+                        .proDetails
+                            @include display
+                            align-items: center
+                            margin-bottom: 30px
+                            .lflx
+                                width: 134px
+                                .imgBx
+                                    border-radius: 18px
+                                    overflow: hidden
+                                    img
+                                        @include imgFit
+                            .rflx
+                                width: 100%
+                                padding-top: 25px
+                                @media only screen and (min-width: 768px)
+                                    width: calc( 100% - 134px )
+                                    padding-left: 30px
+                                    padding-top: inherit
+                                .pid
+                                    font-size: 12px
+                                    margin-bottom: 4px
+                                    font-weight: 300
+                                    color: $black
+                                    @media only screen and (min-width: 468px)
+                                        font-size: 13px
+                                        margin-bottom: 6px
+                                    @media only screen and (min-width: 768px)
+                                        font-size: 14px
+                                    @media only screen and (min-width: 1200px)
+                                        font-size: 15px
+                                        margin-bottom: 8px
+                                .pname
+                                    font-size: 16px
+                                    line-height: 24px
+                                    font-weight: 400
+                                    color: $black
+                                    margin-bottom: 12px
+                                    @media only screen and (min-width: 468px)
+                                        font-size: 17px
+                                    @media only screen and (min-width: 768px)
+                                        font-size: 18px
+                                    @media only screen and (min-width: 992px)
+                                        font-size: 19px
+                                    @media only screen and (min-width: 1200px)
+                                        font-size: 20px
+                                .price
+                                    @include display
+                                    align-items: center
+                                    li
+                                        &:not(:last-of-type)
+                                            font-size: 18px
+                                            font-weight: 500
+                                            color: $black
+                                            margin-right: 15px                                           
+                                            @media only screen and (min-width: 468px)
+                                                font-size: 20px
+                                            @media only screen and (min-width: 575px)
+                                                font-size: 22px
+                                            @media only screen and (min-width: 768px)
+                                                font-size: 24px
+                                            @media only screen and (min-width: 992px)
+                                                font-size: 28px
+                                            @media only screen and (min-width: 1200px)
+                                                font-size: 30px
+                                        &:last-child
+                                            text-decoration: line-through
+                                            font-size: 13px
+                                            font-weight: 400
+                                            color: $black
+                                            @media only screen and (min-width: 468px)
+                                                font-size: 14px
+                                            @media only screen and (min-width: 575px)
+                                                font-size: 15px
+                                            @media only screen and (min-width: 768px)
+                                                font-size: 16px
+                                            @media only screen and (min-width: 992px)
+                                                font-size: 17px
+                                            @media only screen and (min-width: 1200px)
+                                                font-size: 18px
+                        .warranty
+                            margin-bottom: 25px
+                        .warranty, .feature
+                            .title
+                                font-size: 16px
+                                margin-bottom: 8px
+                                color: $black
+                                font-weight: 500
+                                @media only screen and (min-width: 468px)
+                                    font-size: 17px
+                                    margin-bottom: 14px
+                                @media only screen and (min-width: 768px)
+                                    font-size: 18px
+                                    margin-bottom: 20px
+                            p   
+                                margin-bottom: 0px
+                            ul
+                                li
+                                    position: relative
+                                    font-size: 13px
+                                    font-weight: 300
+                                    padding-left: 20px
+                                    @media only screen and (min-width: 468px)
+                                        font-size: 15px
+                                        padding-left: 25px
+                                    &::before
+                                        position: absolute
+                                        content: ""
+                                        left: 0
+                                        top: 4px
+                                        width: 8px
+                                        height: 8px
+                                        background-color: #3FDBFB
+                                        border-radius: 50%
+                                        @media only screen and (min-width: 468px)
+                                            width: 10px
+                                            height: 10px
+                                        @media only screen and (min-width: 992px)
+                                            top: 3px
+                                            width: 12px
+                                            height: 12px
+                                    &:not(:last-of-type)
+                                        margin-bottom: 15px
+                                        @media only screen and (min-width: 768px)
+                                            margin-bottom: 18px
+                        
+
+
+
+                form
+                    .row    
+                        margin: -10px 0
+                        @media only screen and (min-width: 768px)
+                            margin: -15px -40px
+                        &>*
+                            padding: 10px 0
+                            @media only screen and (min-width: 768px)
+                                padding: 15px 40px
+                    .form-control
+                        margin-bottom: 0
+                        font-size: 14px
+                        border: none
+                        border-bottom: 1px solid #7D7D7D
+                        font-weight: 300
+                        color: $black
+                        border-radius: 0
+                        padding-left: 0
+                        transition: all 0.5s
+                        height: 40px
+                        background: transparent
+                        @media only screen and (min-width: 468px)
+                            font-size: 15px
+                        @media only screen and (min-width: 575px)
+                            font-size: 16px
+                            height: 45px
+                        @media only screen and (min-width: 992px)
+                            font-size: 17px
+                            height: 50px
+                        @media only screen and (min-width: 1200px)
+                            font-size: 18px
+                            height: 60px
+                        &::placeholder
+                            color: #000000
+                        &:focus
+                            border-bottom: 1px solid $basecolor2
+                            &::placeholder
+                                color: $basecolor2
+                    .calender
+                        position: relative
+                        .icon
+                            position: absolute
+                            top: 50%
+                            right: 0
+                            transform: translate( 0 , -50% )
+                            pointer-events: none
+                    .btn-submit
+                        display: flex
+                        align-items: center
+                        justify-content: center
+                        width: 100%
+                        height: 60px
+                        background: $basecolor
+                        color: #000000
+                        border: none
+                        font-size: 13px
+                        text-transform: uppercase
+                        font-weight: 400
+                        transition: all 0.3s ease 
+                        margin: auto
+                        border-radius: 18px
+                        font-weight: 500
+                        @media only screen and (min-width: 468px)
+                            font-size: 14px
+                        @media only screen and (min-width: 575px)
+                            font-size: 15px
+                        @media only screen and (min-width: 1200px)
+                            font-size: 16px
+                        @media only screen and (max-width: 575px)
+                            width: 100%
+                            height: 52px
+                            padding: 0
+                        &:hover
+                            transition: all 0.3s ease
+                            letter-spacing: 1px
+                            span 
+                                color: $white
+                                svg
+                                    fill: $white  

@@ -1,0 +1,417 @@
+//MODULES
+/******* SCROLL UP *******/
+.scrollup
+    width: 35px
+    position: fixed
+    right: 10px
+    bottom: 55px
+    display: none
+    z-index: 5
+    color: $basecolor
+    text-transform: uppercase
+    text-align: center
+    font-size: 10px
+    @media only screen and (min-width: 468px)
+        font-size: 12px
+        bottom: 45px
+    @media only screen and (min-width: 576px)
+        width: 40px
+        right: 20px
+    svg
+        fill: $basecolor
+        margin-bottom: 10px
+        width: 28px
+        height: 28px
+        @media only screen and (min-width: 468px)
+            width: 37px
+            height: 37px
+    &:hover
+        color: $basecolor
+
+/*******FIXED*******/
+.fixedRit
+    position: fixed
+    z-index: 999  
+    right: 0px 
+    top: 25%  
+    width: 30px
+    background: transparent
+    @media only screen and (min-width:578px)
+        top: 35% 
+    @media only screen and (min-width:1200px)
+        right: 61px 
+    ul 
+        opacity: 1
+        display: flex
+        align-items: center
+        transform: rotate(90deg)
+        margin: 0 -20px
+        li
+            transition: all .3s  
+            transition-delay: 0s
+            transform: translateY(0px) 
+            border-radius: 6px
+            margin: 0 5px   
+            background-color: #2A4B98 
+            // background-color: #ffffff36
+            // backdrop-filter: blur(15px)
+            &:hover
+                background: $basecolor2
+        a
+            display: flex
+            align-items: center
+            justify-content: center
+            text-align: center
+            padding: 10px 
+            width: max-content 
+            transition: all .3s 
+            color: rgb(255, 255, 255) 
+            text-transform: uppercase 
+            font-size: 14px 
+            border-radius: 6px
+            &.wtap
+                background: #29A71A
+            svg
+                display: block
+                transition: all .3s  
+                transform: rotate(-90deg)
+                width: 18px
+                height: 18px
+                fill: #fff 
+            &:hover
+                background: $basecolor
+                fill: $white 
+                background: transparent 
+        .quote
+            border-radius: 0 0 10px 0
+            background: #BF0C21
+            &:hover
+                background: $basecolor
+            #estimatePopup
+                padding: 10px 27px
+                font-size: 16px
+                text-transform: uppercase
+
+        &.show
+            opacity: 1
+            li
+                opacity: 1
+                transform: translateY(0px)
+.fixedMob   
+    position: fixed
+    z-index: 11
+    width: 30px
+    bottom: 0
+    left: 0
+    width: 100%
+    ul 
+        opacity: 1
+        display: flex
+        align-items: center
+        li
+            transition: all .3s
+            transition-delay: .3s 
+            background: #6d6d6d 
+            transition-delay: 0s 
+            width: calc(100% / 2)
+            &:first-child
+                background: $basecolor
+            a
+                display: flex
+                align-items: center
+                justify-content: center
+                text-align: center
+                padding: 20px 15px
+                height: 40px
+                transition: all .3s 
+                color: rgb(255, 255, 255) 
+                text-transform: uppercase 
+                font-size: 13px
+                @media only screen and (min-width: 340px)
+                    font-size: 14px  
+                @media only screen and (min-width:578px)
+                    display: none
+.blogBox
+    display: flex 
+    flex-wrap: wrap
+    background: $white
+    height: 100%
+    &:hover
+        .imgBox
+            img
+                transform: scale(1.1)
+
+    .lftSec
+        @media only screen and (min-width:992px)
+            width: calc(100% / 2)
+        @media only screen and (min-width:1551px)
+            width: 475px
+        .imgBox
+            width: 100%
+            height: 100%
+            overflow: hidden
+            img
+                @include imgFit
+                transition: all 0.5s
+    .rtSec
+        padding: 20px
+        @media only screen and (min-width:992px)
+            width: calc(100% / 2)
+            padding: 35px
+        @media only screen and (min-width:1551px)
+            width: calc(100% - 475px)
+            padding: 45px 55px
+        .infosec
+            position: relative
+            .cmnTxt
+                color: #000000
+            .date 
+                font-size: 14px
+                font-weight: 500
+                border-radius: 5px
+                padding: 8px
+                width: fit-content
+                background: $basecolor
+                margin-bottom: 15px
+                color: $white
+                @media only screen and (min-width:992px)
+                    font-size: 16px
+                
+                
+            p
+                font-size: 16px
+            .readMore
+                padding: 0
+                color: #000000
+                transition: all 0.5s
+                &:hover
+                    color: $basecolor2
+.cmnBox
+    .lftSec, .rtSec
+        width: 100%
+    .rtSec
+        padding: 20px
+        @media only screen and (min-width:992px)
+            padding: 35px
+        @media only screen and (min-width:1551px)
+            padding: 50px 30px
+.projectBox
+    width: 100% 
+    position: relative 
+    display: block
+    height: 100%
+    &::before 
+        position: absolute 
+        right: 0
+        height: 0
+        bottom: 0    
+        width: 100%
+        background: rgba(0, 29, 96, 0.8) 
+        content: ''
+        transition: all 0.5s
+        z-index: 1
+    &:hover 
+        .infoSec
+            opacity: 1
+            visibility: visible
+            .title, .subT, .viewAll
+                transform: translateY(0px)
+        .imgBox
+            img
+                transform: scale(1.1) 
+        &::before 
+            height: 100%
+    .imgBox
+        width: 100%
+        height: 100%
+        overflow: hidden
+        img
+            @include imgFit
+            transition: all 0.5s
+    .infoSec
+        position: absolute 
+        left: 0
+        bottom: 38px 
+        opacity: 0
+        visibility: hidden
+        transition: all 0.5s 
+        z-index: 2
+        padding: 15px
+        @media only screen and (min-width: 1200px)
+            padding: 0 38px
+        .title
+            font-size: 24px
+            color: $white
+            font-weight: 500
+            transition: all 0.5s
+            transform: translateY(25px)
+            @media only screen and (min-width: 768px)
+                font-size: 26px
+            @media only screen and (min-width: 992px)
+                font-size: 28px
+            @media only screen and (min-width: 1200px)
+                font-size: 30px
+            @media only screen and (min-width: 1551px)
+                font-size: 35px
+        .subT
+            font-size: 14px
+            color: $white
+            font-weight: 500
+            margin-bottom: 15px
+            transition: all 0.5s 
+            transform: translateY(20px)
+            @media only screen and (min-width:568px) 
+                font-size: 16px
+            @media only screen and (min-width:768px) 
+                font-size: 18px
+            @media only screen and (min-width:992px) 
+                font-size: 20px 
+                margin-bottom: 26px
+        .viewAll
+            background: $basecolor2
+            transition: all 0.5s 
+            transform: translateY(15px)
+            span
+                color: $white
+                svg
+                    fill: $white
+            &:hover
+                &::before                    
+                    background: $basecolor
+.productCard
+    width: 100%
+    text-align: center
+    background: $white
+    padding: 20px 20px 53px
+    position: relative
+    z-index: 0
+    display: block
+    height: 100%
+    &::before
+        position: absolute 
+        right: 0
+        height: 0
+        width: 100%
+        background: $basecolor2
+        content: ''
+        transition: all 0.5s
+        bottom: 0 
+        margin: auto  
+        z-index: -1
+
+    &:hover
+        &::before
+            height: 100%
+        .title, .explore, p
+            color: $white 
+            animation: 1s flash
+        .imgBox
+            transform: scale(0.9)
+    .imgBox
+        @include center
+        transition: all 0.5s
+        height: 168px
+        img
+            width: 100%
+            height: 100%
+            object-fit: contain
+    .tag
+        position: absolute
+        top: 18px
+        right: 18px
+        padding: 3px 10px
+        font-size: 16px
+        color: $white
+        background: #00C665
+    .title
+        font-size: 19px
+        font-weight: 500
+        color: $black
+        text-transform: capitalize
+        margin-bottom: 10px
+        transition: all 0.5s
+        min-height: 55px
+        @media only screen and (min-width:1200px)
+            font-size: 22px
+    p
+        transition: all 0.5s
+        font-size: 16px
+    .explore
+        display: block
+        width: fit-content
+        margin: 0 auto
+        text-transform: uppercase
+        font-size: 14px
+        transition: all 0.5s
+        color: $black 
+
+/*********************** SORT_POP ***********************/
+#sortPop
+    height: auto
+    top: auto
+    bottom: 0px
+    z-index: 9999
+    .modal-dialog
+        padding: 0px
+        margin: 0px
+        max-width: 100%
+        box-shadow: 0px 0px 10px 0px rgba(23, 23, 23, 0.15)
+    .modal-content
+        border-radius: 0px
+        margin: 0px
+        border: none
+        .ModalHeader
+            display: flex
+            align-items: center
+            justify-content: space-between
+            padding: 10px 15px
+            position: relative
+            border-bottom: 1px solid rgb(232, 235, 240)
+            background: rgba(26, 57, 106, 0.10)
+            @media only screen and (min-width: 992px)
+                background: transparent
+                border: none
+                padding: 5px 15px 25px 0
+            .title
+                color: $basecolor
+                font-weight: 600
+                font-size: 15px
+                text-transform: uppercase
+                @media only screen and (min-width: 1441px)
+                    font-size: 16px
+            .close
+                border-radius: 0px
+                border: none
+                outline: none
+                box-shadow: none
+                font-size: 23px
+                padding: 0
+                width: 45px
+                position: absolute
+                right: 0
+                height: 100%
+                color: #fff
+                top: 0
+                display: flex
+                align-items: center
+                justify-content: center
+                background: $basecolor
+                @media only screen and (min-width: 992px)
+                    display: none
+        .modal-body
+            padding: 15px
+            #Categories
+                .label
+                    font-size: 13px
+                    padding: 10px 0
+                    color: rgb(48, 48, 48)
+                    position: relative
+                    input[type="checkbox"], input[type="radio"]
+                        opacity: 0
+                        position: absolute
+                        left: 0px
+                        top: 0px
+                        width: 100%
+                        height: 100%
+                        &:checked + label
+                            color: $basecolor

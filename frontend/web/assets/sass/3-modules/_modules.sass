@@ -1,0 +1,249 @@
+//MODULES
+/******* SCROLL UP *******/
+.scrollup
+    width: 35px
+    position: fixed
+    right: 10px
+    bottom: 55px
+    display: none
+    z-index: 5
+    color: $basecolor
+    text-transform: uppercase
+    text-align: center
+    font-size: 10px
+    @media only screen and (min-width: 468px)
+        font-size: 12px
+        bottom: 45px
+    @media only screen and (min-width: 576px)
+        width: 40px
+        right: 20px
+    svg
+        fill: $basecolor
+        margin-bottom: 10px
+        width: 28px
+        height: 28px
+        @media only screen and (min-width: 468px)
+            width: 37px
+            height: 37px
+    &:hover
+        color: $basecolor
+
+/*******FIXED*******/
+.fixedRit
+    position: fixed
+    z-index: 999
+    right: 0px
+    background: transparent
+    top: 50%
+    @media only screen and (min-width:992px)
+        right: 35px
+        bottom: initial
+    ul
+        li
+            margin-bottom: 20px
+            .callBtn
+                display: flex
+                align-items: center
+                .call
+                    display: flex
+                    align-items: center
+                    border-radius: 50%
+                    background-color: rgb(255, 255, 255)
+                    justify-content: center
+                    animation: slideShow 3s linear infinite
+                    box-shadow: 0px 0px 7px 0px rgba(0, 0, 0, 0.09)
+                    width: 40px
+                    height: 40px
+                    @media only screen and (min-width: 578px)
+                        width: 60px
+                        height: 60px
+                    .icon
+                        border-radius: 50%
+                        background-color: $basecolor
+                        width: 30px
+                        height: 30px
+                        display: flex
+                        align-items: center
+                        justify-content: center
+                        @media only screen and (min-width: 1200px)
+                            width: 40px
+                            height: 40px
+                        svg
+                            fill: $white
+                            width: 15px
+                            @media only screen and (min-width: 578px)
+                                width: 20px
+                    &.wtap
+                        background-color: rgb(255, 255, 255)
+                        animation: slideShow1 3s linear infinite
+                        .icon
+                            background-color: $white
+                            svg
+                                fill: #2ec650
+                                width: 40px
+.fixedMob
+    position: fixed
+    z-index: 11
+    width: 30px
+    bottom: 0
+    left: 0
+    width: 100%
+    ul
+        opacity: 1
+        display: flex
+        align-items: center
+        li
+            transition: all .3s
+            transition-delay: .3s
+            background: #6d6d6d
+            transition-delay: 0s
+            width: calc(100% / 2)
+            &:first-child
+                background: $basecolor
+            a
+                display: flex
+                align-items: center
+                justify-content: center
+                text-align: center
+                padding: 20px 15px
+                height: 40px
+                transition: all .3s
+                color: rgb(255, 255, 255)
+                text-transform: uppercase
+                font-size: 13px
+                @media only screen and (min-width: 340px)
+                    font-size: 14px
+                @media only screen and (min-width:578px)
+                    display: none
+
+/*********************** SORT_POP ***********************/
+
+.careerPop
+    background: rgba(0, 0, 0, .50)
+    z-index: 1000000
+    .modal-dialog
+        margin: auto
+        height: 100vh
+        display: flex
+        align-items: center
+        .modal-content
+            border-radius: 0
+            border: none
+            padding: 20px
+            .modal-header
+                border: none
+                .modal-title
+                    font-size: 24px
+                    color: #0e1632
+                    font-family: $fontstack1
+                    line-height: 28px
+                    font-weight: 500
+            .modal-body
+                form
+                    .row
+                        margin: 0
+                        &>*
+                            padding: 0
+                    .form-group
+                        margin-bottom: 10px
+                        .form-control
+                            min-height: 50px
+                            border: solid 1px #dfdfdf
+                            padding: 10px 20px
+                            outline: none
+                            box-shadow: none
+                            font-size: 13px
+                            color: #0e1632
+                            font-weight: 400
+                            border-radius: 0
+                            &::placeholder
+                                font-size: 13px
+                                color: #0e1632
+                                font-weight: 400
+                            &:-webkit-autofill, &:-webkit-autofill:hover, &:-webkit-autofill:focus
+                                -webkit-text-fill-color: #0e1632
+                                -webkit-box-shadow: 0 0 0px 1000px transparent inset !important
+                                transition: background-color 5000s ease-in-out 0s !important
+                        textarea
+                            &.form-control
+                                min-height: 150px
+                    .fileUploadInput
+                        display: grid
+                        grid-gap: 10px
+                        position: relative
+                        z-index: 1
+                        height: 40px
+                        cursor: pointer
+                        @media only screen and (min-width:1441px)
+                            height: 50px
+
+                        .form-group
+                            height: 100%
+
+                        input[type=file]
+                            appearance: initial
+                            background-color: initial
+                            cursor: default
+                            align-items: baseline
+                            color: inherit
+                            text-overflow: ellipsis
+                            white-space: pre
+                            text-align: start !important
+                            padding: initial
+                            border: initial
+                            overflow: hidden
+                            position: absolute
+                            height: 100%
+                            width: 100%
+                            opacity: 0
+                            cursor: pointer
+
+                        label
+                            position: absolute
+                            left: 0
+                            top: 0
+                            bottom: 0
+                            margin: auto
+                            width: 100%
+                            height: 100%
+                            background: #18244d1a
+                            display: flex
+                            align-items: center
+                            padding-left: 40px
+                            font-size: 12px
+                            font-weight: 300
+                            color: #1d1d1d
+                            cursor: pointer
+
+                            @media only screen and (min-width:468px)
+                                font-size: 14px
+
+                        svg
+                            position: absolute
+                            left: 0
+                            top: 0
+                            bottom: 0
+                            margin: auto
+                            height: 50px
+                            width: 40px
+                            padding: 13px
+                            cursor: pointer
+
+                    .send
+                        width: 165px
+                        height: 50px
+                        background: #7383ff
+                        display: flex
+                        align-items: center
+                        justify-content: center
+                        color: #fff
+                        outline: none
+                        border: none
+                        box-shadow: none
+                        font-weight: 400
+                        font-size: 14px
+                        text-transform: uppercase
+                        margin: auto
+                        margin-top: 15px
+                        transition: .4s all
+                        border-radius: 6px
