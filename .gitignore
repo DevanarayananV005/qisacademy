@@ -19,6 +19,7 @@ Thumbs.db
 
 # composer vendor dir
 /vendor
+/vendor1
 
 # composer itself is not needed
 composer.phar
@@ -34,10 +35,24 @@ phpunit.phar
 # vagrant runtime
 /.vagrant
 
-# ignore generated files
-/frontend/web/index.php
+# old WordPress site (not part of Yii2 project)
+/old-site
+
+# runtime directories
+/backend/runtime/*
+!/backend/runtime/.gitignore
+/frontend/runtime/*
+!/frontend/runtime/.gitignore
+/console/runtime/*
+
+# environment-specific local config (contains credentials)
+/common/config/main-local.php
+/common/config/params-local.php
+/frontend/config/main-local.php
+/frontend/config/params-local.php
+/backend/config/main-local.php
+/backend/config/params-local.php
+
+# test entry points
 /frontend/web/index-test.php
-/frontend/web/robots.txt
-/backend/web/index.php
 /backend/web/index-test.php
-/backend/web/robots.txt
