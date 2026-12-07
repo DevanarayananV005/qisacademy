@@ -51,6 +51,11 @@ class Cources extends \yii\db\ActiveRecord
             [['brochure'], 'file', 'extensions' => 'pdf,png,jpg'],
             [['image','icon','banner_image', 'brochure'],'required', 'on' => 'create'],
             [['placement', 'average_salary', 'batch', 'courseDuration'], 'string', 'max' => 255],
+            // home page card
+            [['home_category'], 'in', 'range' => array_keys(self::homeCategoryLabels())],
+            [['is_new', 'is_trending'], 'in', 'range' => [0, 1]],
+            [['is_new', 'is_trending'], 'default', 'value' => 0],
+            [['home_modules_text'], 'string', 'max' => 100],
 
         ];
     }
@@ -91,7 +96,52 @@ class Cources extends \yii\db\ActiveRecord
             'average_salary' => 'Average Salary',
             'batch' => 'Batch Start Date',
             'courseDuration' => 'Course Duration',
+            'home_category' => 'Home Card Category',
+            'is_new' => 'New Course Badge',
+            'is_trending' => 'Trending Badge',
+            'home_modules_text' => 'Home Card Modules Text',
 
         ];
+    }
+
+    /**
+     * Categories of the home page course filter: value => label (also the small tag on the card).
+     */
+    public static function homeCategoryLabels()
+    {
+        return [
+            'full-stack' => 'Full Stack',
+            'ai-data' => 'AI & Data',
+            'embedded' => 'Embedded',
+        ];
+    }
+
+    /**
+     * Splits "Advanced Diploma in Data Analytics" into ['Advanced Diploma in', 'Data Analytics'] for the home card
+     * (small line + main title). Titles without "Diploma in" return ['', title].
+     * @return string[] [prefix, main title]
+     */
+    public function getHomeTitleParts()
+    {
+        $title = trim(preg_replace('/^[^\p{L}\p{N}]+/u', '', (string)$this->title));
+        if (preg_match('/^(.*?\bDiploma in)\s+(.+)$/iu', $title, $m)) {
+            return [$m[1], $m[2]];
+        }
+        return ['', $title];
+    }
+
+    /**
+     * Topics shown when the home card is opened: home_page_hover_points, one per line (or comma separated on one line); first 6.
+     * @return string[]
+     */
+    public function getHomeTopics()
+    {
+        // One topic per line (a topic may then contain commas, e.g. "C,C++,Python"); a single line is split on commas.
+        $points = trim((string)$this->home_page_hover_points);
+        $topics = preg_split(preg_match('/[\r\n]/', $points) ? '/[\r\n]+/' : '/,+/', $points, -1, PREG_SPLIT_NO_EMPTY);
+        $topics = array_values(array_filter(array_map('trim', $topics), function ($topic) {
+            return $topic !== '';
+        }));
+        return array_slice($topics, 0, 6);
     }
 }

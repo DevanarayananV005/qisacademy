@@ -89,7 +89,7 @@ $controler = Yii::$app->controller->id;
                                 </li>                                    </li>
                     </ul>
                     </li>
-                    <li class="treeview <?= $controler == 'slider'  || $controler == 'slider-popup'  ||  $controler == 'projects-and-internship'  ||  $controler == 'lilo'   ||   $controler == 'sub-titles' ? 'active' : '' ?>">
+                    <li class="treeview <?= $controler == 'hero-section'  || $controler == 'hiring-partners'  || $controler == 'home-about'  || $controler == 'training-tools-category'  || $controler == 'training-tools'  || $controler == 'testimonial-reels'  || $controler == 'career-journey'  || $controler == 'why-choose'  || $controler == 'certificates'  || $controler == 'training-centres'  || $controler == 'training-centres-settings'  || $controler == 'slider-popup'  ||  $controler == 'projects-and-internship'  ||  $controler == 'lilo'   ||   $controler == 'sub-titles' ? 'active' : '' ?>">
                         <a href="">
                             <i class="fa fa-home"></i>
                             <span>Home Management</span>
@@ -97,7 +97,31 @@ $controler = Yii::$app->controller->id;
                         </a>
                         <ul class="treeview-menu">
                             <li>
-                                <?= Html::a('<i class="fa fa-circle-o"></i> Slider ', ['/slider/index'], ['class' => 'title']) ?>
+                                <?= Html::a('<i class="fa fa-circle-o"></i> Hero Section ', ['/hero-section/index'], ['class' => 'title']) ?>
+                            </li>
+                            <li>
+                                <?= Html::a('<i class="fa fa-circle-o"></i> Hiring Partners ', ['/hiring-partners/index'], ['class' => 'title']) ?>
+                            </li>
+                            <li>
+                                <?= Html::a('<i class="fa fa-circle-o"></i> Home About ', ['/home-about/index'], ['class' => 'title']) ?>
+                            </li>
+                            <li>
+                                <?= Html::a('<i class="fa fa-circle-o"></i> Training Tools ', ['/training-tools-category/index'], ['class' => 'title']) ?>
+                            </li>
+                            <li>
+                                <?= Html::a('<i class="fa fa-circle-o"></i> Testimonial Reels ', ['/testimonial-reels/index'], ['class' => 'title']) ?>
+                            </li>
+                            <li>
+                                <?= Html::a('<i class="fa fa-circle-o"></i> Career Journey ', ['/career-journey/index'], ['class' => 'title']) ?>
+                            </li>
+                            <li>
+                                <?= Html::a('<i class="fa fa-circle-o"></i> Why Choose Us ', ['/why-choose/index'], ['class' => 'title']) ?>
+                            </li>
+                            <li>
+                                <?= Html::a('<i class="fa fa-circle-o"></i> Certificates ', ['/certificates/index'], ['class' => 'title']) ?>
+                            </li>
+                            <li>
+                                <?= Html::a('<i class="fa fa-circle-o"></i> Training Centres ', ['/training-centres/index'], ['class' => 'title']) ?>
                             </li>
                             <!--<li>-->
                             <!--    <?= Html::a('<i class="fa fa-circle-o"></i> About Project and Internship ', ['/projects-and-internship/update?id=1'], ['class' => 'title']) ?>-->
@@ -280,7 +304,7 @@ $controler = Yii::$app->controller->id;
                         <?= Html::a('<i class="fa fa-briefcase" aria-hidden="true"></i> <span>Placement Process</span>', ['/placement-process/index'], ['class' => 'title']) ?>
                     </li> -->
 
-                    <li class="treeview <?= $controler == 'contact-info' || $controler == 'contact-enquiry' || $controler == 'branches' || $controler == 'group-of-company' ? 'active' : '' ?>">
+                    <li class="treeview <?= $controler == 'contact-info' || $controler == 'contact-enquiry' || $controler == 'faq-enquiry' || $controler == 'branches' || $controler == 'group-of-company' ? 'active' : '' ?>">
                         <a href="">
                         <i class="fa fa-phone-square" aria-hidden="true"></i>
                             <span>Contact Informations</span>
@@ -293,6 +317,9 @@ $controler = Yii::$app->controller->id;
 
                             <li>
                                 <?= Html::a('<i class="fa fa-circle-o"></i> Contact Enquiries ', ['/contact-enquiry/index'], ['class' => 'title']) ?>
+                            </li>
+                            <li>
+                                <?= Html::a('<i class="fa fa-circle-o"></i> FAQ Enquiries ', ['/faq-enquiry/index'], ['class' => 'title']) ?>
                             </li>
                             <li>
                                 <?= Html::a('<i class="fa fa-circle-o"></i> Branches ', ['/branches/index'], ['class' => 'title']) ?>

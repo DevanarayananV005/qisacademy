@@ -49,6 +49,7 @@ use SmsTrait;
                 'class' => VerbFilter::className(),
                 'actions' => [
                     'logout' => ['post'],
+                    'faq-enquiry' => ['post'],
                 ],
             ],
         ];
@@ -88,12 +89,105 @@ use SmsTrait;
          $testimonials = \common\models\Testimonials::find()->where(['status' => '1'])->andWhere(['page_name' => 'home'])->orderBy('sort_order')->all();
          $faq = \common\models\Faq::find()->where(['status' => '1'])->orderBy('sort_order')->all();
          $subtitles = \common\models\SubTitles::find()->limit('1')->one();
-         $cources = \common\models\Cources::find()->where(['status' => '1'])->orderBy('sort_order')->all();
+         $cources = \common\models\Cources::find()->where(['status' => '1'])->orderBy(['sort_order' => SORT_ASC, 'id' => SORT_ASC])->all();
          $features = \common\models\Features::find()->all();
          $lilo = \common\models\Lilo::findOne(1);
 
+        // Placement results: six different enabled students, in a new random order on every page load.
+        $placedStudents = \common\models\Success::find()
+            ->where(['status' => 1])
+            ->orderBy(new \yii\db\Expression('RAND()'))
+            ->limit(6)
+            ->all();
+        $placedCompanies = \common\models\Companies::find()
+            ->where(['id' => \yii\helpers\ArrayHelper::getColumn($placedStudents, 'company_logo')])
+            ->indexBy('id')
+            ->all();
+
+        // Hiring partners: active logos, split into the two marquee rows (1 = first row, 2 = second row, scrolls in reverse).
+        $hiringPartnerRows = [1 => [], 2 => []];
+        $hiringPartners = \common\models\HiringPartners::find()
+            ->where(['status' => 1])
+            ->orderBy(['sort_order' => SORT_ASC, 'id' => SORT_ASC])
+            ->all();
+        foreach ($hiringPartners as $hiringPartner) {
+            $hiringPartnerRows[(int)$hiringPartner->marquee_row === 2 ? 2 : 1][] = $hiringPartner;
+        }
+
+        // Home page blog cards: the three latest enabled posts (status = 1), newest date first.
+        $latestBlogs = \common\models\Blog::find()
+            ->where(['status' => 1])
+            ->orderBy(['date' => SORT_DESC, 'id' => SORT_DESC])
+            ->limit(3)
+            ->all();
+
+        // "Tools For Training": active categories (the tabs) with their active tools; categories without active tools are left out.
+        $toolTabs = [];
+        $toolCategories = \common\models\TrainingToolsCategory::find()
+            ->where(['status' => 1])
+            ->orderBy(['sort_order' => SORT_ASC, 'id' => SORT_ASC])
+            ->all();
+        if ($toolCategories) {
+            $toolsByCategory = [];
+            $activeTools = \common\models\TrainingTools::find()
+                ->where(['status' => 1, 'category_id' => \yii\helpers\ArrayHelper::getColumn($toolCategories, 'id')])
+                ->orderBy(['sort_order' => SORT_ASC, 'id' => SORT_ASC])
+                ->all();
+            foreach ($activeTools as $activeTool) {
+                $toolsByCategory[$activeTool->category_id][] = $activeTool;
+            }
+            foreach ($toolCategories as $toolCategory) {
+                if (!empty($toolsByCategory[$toolCategory->id])) {
+                    $toolTabs[] = ['category' => $toolCategory, 'tools' => $toolsByCategory[$toolCategory->id]];
+                }
+            }
+        }
+
+        // Testimonial reels (Reels tab): active reels in the order set in the admin panel.
+        $testimonialReels = \common\models\InstagramReels::find()
+            ->where(['status' => 1])
+            ->orderBy(['sort_order' => SORT_ASC, 'id' => SORT_ASC])
+            ->all();
+
+        // Career journey slider: active chapters in the order set in the admin panel.
+        $careerJourney = \common\models\CareerJourney::find()
+            ->where(['status' => 1])
+            ->orderBy(['sort_order' => SORT_ASC, 'id' => SORT_ASC])
+            ->all();
+
+        // "Why Choose QIS Academy?" cards: active cards in the order set in the admin panel.
+        $whyChooseCards = \common\models\WhyChoose::find()
+            ->where(['status' => 1])
+            ->orderBy(['sort_order' => SORT_ASC, 'id' => SORT_ASC])
+            ->all();
+
+        // "Certificates You Earn" carousel: active certificates in the order set in the admin panel.
+        $certificates = \common\models\Certificates::find()
+            ->where(['status' => 1])
+            ->orderBy(['sort_order' => SORT_ASC, 'id' => SORT_ASC])
+            ->all();
+
+        // "IT Training Centres Across Kerala": section texts, Google logo and the active centres.
+        $trainingCentres = \common\models\TrainingCentres::find()
+            ->where(['status' => 1])
+            ->orderBy(['sort_order' => SORT_ASC, 'id' => SORT_ASC])
+            ->all();
+
         return $this->render('index',[
             'meta_tags' => $meta_tags,
+            'trainingCentres' => $trainingCentres,
+            'trainingCentresSettings' => \common\models\TrainingCentresSettings::find()->orderBy('id')->one(),
+            'hero' => \common\models\HeroSection::find()->orderBy('id')->one(),
+            'placedStudents' => $placedStudents,
+            'placedCompanies' => $placedCompanies,
+            'hiringPartnerRows' => $hiringPartnerRows,
+            'homeAbout' => \common\models\HomeAbout::find()->orderBy('id')->one(),
+            'latestBlogs' => $latestBlogs,
+            'toolTabs' => $toolTabs,
+            'testimonialReels' => $testimonialReels,
+            'careerJourney' => $careerJourney,
+            'whyChooseCards' => $whyChooseCards,
+            'certificates' => $certificates,
             'slider' => $slider,  
             'about' => $about,
             'project' => $project,
@@ -493,6 +587,96 @@ public function actionBrochureEnquiry()
     return ['success' => false, 'error' => 'Invalid request'];
 }
 
+
+    /**
+     * Saves a question sent through the FAQ form of the home page (AJAX, JSON answer).
+     * Protected by the CSRF token, a honeypot field, Google reCAPTCHA v2 and a limit of 5 questions per IP and hour.
+     */
+    public function actionFaqEnquiry()
+    {
+        Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        $post = Yii::$app->request->post();
+
+        // Honeypot: real visitors never see or fill this field. Pretend success so bots learn nothing.
+        if (!empty($post['website'])) {
+            return ['success' => true];
+        }
+
+        $ip = Yii::$app->request->userIP;
+
+        if (!$this->verifyRecaptcha(isset($post['g-recaptcha-response']) ? $post['g-recaptcha-response'] : '', $ip)) {
+            return ['success' => false, 'message' => 'We could not verify that you are not a robot. Please reload the page and try again.'];
+        }
+
+        $recent = \common\models\FaqEnquiry::find()
+            ->where(['ip_address' => $ip])
+            ->andWhere(['>', 'DOC', date('Y-m-d H:i:s', time() - 3600)])
+            ->count();
+        if ($recent >= 5) {
+            return ['success' => false, 'message' => 'Too many questions were sent from your network. Please try again later.'];
+        }
+
+        $model = new \common\models\FaqEnquiry();
+        $model->name = isset($post['name']) ? (string)$post['name'] : '';
+        $model->email = isset($post['email']) ? (string)$post['email'] : '';
+        $model->phone = isset($post['phone']) ? (string)$post['phone'] : '';
+        $model->question = isset($post['question']) ? (string)$post['question'] : '';
+        $model->status = \common\models\FaqEnquiry::STATUS_NEW;
+        $model->ip_address = $ip;
+        $model->DOC = date('Y-m-d H:i:s');
+
+        if ($model->validate() && $model->save(false)) {
+            return ['success' => true, 'message' => 'Thank you! Your question has been received. Our team will get back to you soon.'];
+        }
+
+        return ['success' => false, 'message' => 'Please correct the highlighted fields.', 'errors' => $model->getErrors()];
+    }
+
+    /**
+     * Verifies the reCAPTCHA v2 answer with Google. Without configured keys the check is skipped only in debug mode.
+     * @return bool
+     */
+    protected function verifyRecaptcha($response, $ip)
+    {
+        $secret = isset(Yii::$app->params['recaptcha.secretKey']) ? trim((string)Yii::$app->params['recaptcha.secretKey']) : '';
+        if ($secret === '') {
+            if (YII_DEBUG) {
+                return true;
+            }
+            Yii::error('FAQ form: params recaptcha.secretKey is not set, submissions are rejected.', __METHOD__);
+            return false;
+        }
+        if ($response === '' || !is_string($response)) {
+            return false;
+        }
+
+        $body = http_build_query(['secret' => $secret, 'response' => $response, 'remoteip' => $ip]);
+        $result = false;
+        if (function_exists('curl_init')) {
+            $ch = curl_init('https://www.google.com/recaptcha/api/siteverify');
+            curl_setopt_array($ch, [
+                CURLOPT_POST => true,
+                CURLOPT_POSTFIELDS => $body,
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_TIMEOUT => 8,
+            ]);
+            $result = curl_exec($ch);
+            curl_close($ch);
+        } else {
+            $result = @file_get_contents('https://www.google.com/recaptcha/api/siteverify', false, stream_context_create([
+                'http' => ['method' => 'POST', 'header' => 'Content-type: application/x-www-form-urlencoded', 'content' => $body, 'timeout' => 8],
+            ]));
+        }
+        if (!$result) {
+            Yii::error('FAQ form: reCAPTCHA verification request failed.', __METHOD__);
+            return false;
+        }
+        $data = json_decode($result, true);
+        // reCAPTCHA v3: the answer carries a score (0.0 bot - 1.0 human) and the action the token was requested for.
+        return !empty($data['success'])
+            && isset($data['action']) && $data['action'] === 'faq_enquiry'
+            && isset($data['score']) && (float)$data['score'] >= 0.5;
+    }
 
         public function actionThankYou()
     {
