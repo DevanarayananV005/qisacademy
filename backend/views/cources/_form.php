@@ -85,11 +85,29 @@ use dosamigos\ckeditor\CKEditor;
     <div class="row">
         
         <div class='col-md-6 col-sm-6 col-xs-12 left_padd'>
-    <?= $form->field($model, 'home_page_hover_points')->textarea(['rows' => 4]) ?>
+    <?= $form->field($model, 'home_page_hover_points')->textarea(['rows' => 4])->hint('Topics shown when the home card is opened: one topic per line (the first 6 are shown). On a single line, topics are separated with commas.') ?>
     </div>
     <div class='col-md-6 col-sm-6 col-xs-12 left_padd'>
     <?= $form->field($model, 'description')->textarea(['rows' => 4]) ?>
     </div>
+    </div>
+    <div class="row">
+        <div class='col-md-12 col-sm-12 col-xs-12 left_padd'>
+            <h4>Home page course card</h4>
+            <p class="text-muted">How this course appears in the "AI Integrated Job-Oriented Courses" cards on the home page. The card uses the title, image (Course page), duration (hours), image alt, hover points and canonical name above.</p>
+        </div>
+        <div class='col-md-3 col-sm-6 col-xs-12 left_padd'>
+            <?= $form->field($model, 'home_category')->dropDownList(\common\models\Cources::homeCategoryLabels(), ['prompt' => '- None -'])->hint('Filter group and small tag on the card.') ?>
+        </div>
+        <div class='col-md-3 col-sm-6 col-xs-12 left_padd'>
+            <?= $form->field($model, 'home_modules_text')->textInput(['maxlength' => true, 'placeholder' => '5 Modules'])->hint('Shown next to the hours, e.g. "5 Modules".') ?>
+        </div>
+        <div class='col-md-3 col-sm-6 col-xs-12 left_padd'>
+            <?= $form->field($model, 'is_new')->dropDownList([0 => 'No', 1 => 'Yes'])->hint('"New Course" badge and the Latest filter.') ?>
+        </div>
+        <div class='col-md-3 col-sm-6 col-xs-12 left_padd'>
+            <?= $form->field($model, 'is_trending')->dropDownList([0 => 'No', 1 => 'Yes'])->hint('"Trending" badge and the Trending filter.') ?>
+        </div>
     </div>
     <div class="row">
 <div class='col-md-6 col-sm-6 col-xs-12 left_padd'>

@@ -14,6 +14,7 @@
 /************** SMOOTHSCROll **************/
 /******************************************/
 ! function () {
+    if (document.documentElement.classList.contains("qis-home-page")) return;
     var s, i, c, a, o = { frameRate: 150, animationTime: 400, stepSize: 100, pulseAlgorithm: !0, pulseScale: 4, pulseNormalize: 1, accelerationDelta: 50, accelerationMax: 3, keyboardSupport: !0, arrowScroll: 50, fixedBackground: !0, excluded: "" },
         p = o,
         u = !1,
@@ -232,6 +233,7 @@
 
 (function () {
 
+    if (document.documentElement.classList.contains("qis-home-page")) return;
     var doc = document.documentElement;
     var w = window;
 
@@ -330,26 +332,7 @@ console.log("Powered by " + str);
 /***************************************/
 /************SCROLLTOP****************/
 /***************************************/
-$(document).ready(function () {
 
-    $(window).scroll(function () {
-
-        if ($(this).scrollTop() > 1500) {
-
-            $('.scrollup').fadeIn();
-            $('.scrollup').css('display', 'block');
-        } else {
-            $('.scrollup').fadeOut();
-        }
-    });
-    $('.scrollup').click(function () {
-        $("html, body").animate({
-            scrollTop: 0
-        }, 1000);
-        return false;
-    });
-
-});
 
 
 /************ SELECT ************/
@@ -432,3 +415,45 @@ $(".labsCard .BoxFoot ul li a, .HealthpackageCard .cntBottom .price button").cli
 
 
 
+
+/* Shared redesign controls */
+(function(){var $=function(s){return document.querySelector(s);};
+  /* ---------- Header reference sticky behavior + scroll-up ---------- */
+  var header = document.getElementById('Header');
+  var scrollup = $('#scrollup');
+  var ticking = false;
+  function onScroll() {
+    var y = window.scrollY;
+    if (header && document.documentElement.classList.contains('qis-home-page')) header.classList.toggle('sticky', y > 80);
+    if (scrollup) scrollup.classList.toggle('is-visible', y > 600);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { window.requestAnimationFrame(onScroll); ticking = true; }
+  }, { passive: true });
+  onScroll();
+  if (scrollup) scrollup.addEventListener('click', function(e){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+
+  /* ---------- Reference header mobile menu ---------- */
+  var headerMenu = document.getElementById('HeaderPOP');
+  var headerToggle = document.querySelector('#Header .MenuIcon button');
+  var headerClose = headerMenu && headerMenu.querySelector('.btn-close');
+  function setHeaderMenu(open) {
+    if (!headerMenu) return;
+    headerMenu.classList.toggle('show', open);
+    headerMenu.setAttribute('aria-hidden', String(!open && window.innerWidth < 992));
+    if (headerToggle) headerToggle.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  if (headerMenu && window.innerWidth >= 992) headerMenu.setAttribute('aria-hidden','false');
+  if (headerToggle) headerToggle.addEventListener('click', function () { setHeaderMenu(!headerMenu.classList.contains('show')); });
+  if (headerClose) headerClose.addEventListener('click', function () { setHeaderMenu(false); });
+  if (headerMenu) {
+    headerMenu.addEventListener('click', function (e) { if (e.target === headerMenu) setHeaderMenu(false); });
+    headerMenu.querySelectorAll('.accordion a').forEach(function (a) { a.addEventListener('click', function () { setHeaderMenu(false); }); });
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setHeaderMenu(false); });
+  window.addEventListener('resize', function () { if (headerMenu) { if (window.innerWidth >= 992 && headerMenu.classList.contains('show')) setHeaderMenu(false); headerMenu.setAttribute('aria-hidden',String(window.innerWidth < 992 && !headerMenu.classList.contains('show'))); } });
+
+
+})();

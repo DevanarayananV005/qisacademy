@@ -9,12 +9,13 @@ use yii\helpers\Url;
 AppAsset::register($this);
 
 $action = Yii::$app->controller->action->id;
+$isQisHome = Yii::$app->controller->id === 'site' && $action === 'index';
 $info =\common\models\ContactInfo::find()->where(['id' => '1'])->limit('1')->one();
 
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
-<html lang="<?= Yii::$app->language ?>" xmlns="http://www.w3.org/1999/xhtml">
+<html class="<?= $isQisHome ? 'qis-home-page' : '' ?>" lang="<?= Yii::$app->language ?>" xmlns="http://www.w3.org/1999/xhtml">
 
 <!--<html lang="<?= Yii::$app->language ?>" xmlns="http://www.w3.org/1999/xhtml">-->
 
@@ -74,6 +75,11 @@ $info =\common\models\ContactInfo::find()->where(['id' => '1'])->limit('1')->one
 
     <!-- INCLUDES -->
     <link rel="stylesheet preload" type="text/css" href="<?= Yii::$app->homeUrl ?>assets/css/app.min.css" as="style" media="all">
+    <?php if ($isQisHome): ?>
+    <link rel="stylesheet" href="<?= Html::encode(Yii::$app->homeUrl) ?>assets/css/home.css">
+    <link rel="preload" as="image" href="<?= Html::encode(Yii::$app->homeUrl) ?>assets/images/home-banner.png">
+    <script>document.documentElement.classList.add('qis-loading'); setTimeout(function(){document.documentElement.classList.remove('qis-loading');},3000);</script>
+    <?php endif; ?>
     <?php $this->head() ?>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -99,24 +105,35 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </head>
 
 
-    <?php $this->beginBody() ?>
+    
     
 
     <body
     class="<?= $action == 'about' ? 'hasActive' : '' ?>  <?= $action == 'contact' ? 'noPtuo' : '' ?>">
+    <?php $this->beginBody() ?>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M7225VJ"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-    <header id="Header">
+    <?php if ($isQisHome): ?>
+<div id="qis-preloader" role="status" aria-label="Loading QIS Academy">
+  <div class="qis-loader__content">
+    <img class="qis-loader__logo" src="<?= Html::encode(Yii::$app->homeUrl) ?>assets/images/logo.svg" width="344" height="203" alt="QIS Academy" fetchpriority="high"/>
+    <div class="qis-loader__track" aria-hidden="true"></div>
+    <p class="qis-loader__label" aria-hidden="true">Loading</p>
+  </div>
+</div>
+<a class="skip-link" href="#main">Skip to content</a>
+<?php endif; ?>
+<header id="Header" aria-label="Site header">
         <div class="Background"></div>
         <section class="HeaderMenu">
-            <div class="shape">
+            <div class="qis-header-decoration">
                 <img src="<?= Yii::$app->homeUrl ?>assets/images/shape1.png" alt="Software Training Institute in Kerala">
             </div>
-            <div class="container">
+            <div class="qis-header-container">
                 <div class="topBar">
-                    <div class="social">
+                    <div class="social-header">
                         <ul>
                             <li>
                                 <a href="//<?=$info->facebook_link?>" target="_blank">
@@ -143,7 +160,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <div class="mail">
                         <ul>
                             <li>
-                                <a href="maito:<?=$info->email?>">
+                                <a href="mailto:<?=$info->email?>">
                                     <div class="icon">
                                         <svg viewBox="0 0 433.7 319.5">
                                             <g>
@@ -194,11 +211,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     </div>
                     <div class="menuSec">
                         <div class="modal fade" id="HeaderPOP" tabindex="-1" role="dialog"
-                            aria-labelledby="exampleModalLabel" aria-hidden="true">
+                            aria-label="Navigation" aria-hidden="true">
                             <div class="modal-dialog mobile-menu" role="document">
                                 <div class="modal-content">
-                                    <div class="modal-body">
-                                        <div class="accordion" id="AccordMenu">
+                                    <div class="modal-body"><button aria-label="Close menu" class="btn-close" type="button"></button>
+                                        <div class="accordion qis-header-accordion" id="AccordMenu">
                                             <div class="accordion-item">
                                                 <div class="accordion-header">
                                                     <a href="<?=Url::toRoute(['site/index']);?>"
@@ -240,20 +257,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                                             </div>
                                             <div class="accordion-item">
                                                 <div class="accordion-header">
-                                                    <a href="<?=Url::toRoute(['site/testimonials']);?>"
-                                                        class="accordion-button <?= $action == 'testimonials' ? 'active' : '' ?> mob_menu">
-                                                        Video Testimonials
-                                                    </a>
-                                                </div>
-                                            </div>
-                                            <div class="accordion-item">
-                                                <div class="accordion-header">
                                                     <a href="<?=Url::toRoute(['site/career']);?>"
                                                         class="accordion-button <?= $action == 'career' ? 'active' : '' ?>">
                                                         Careers
                                                     </a>
                                                 </div>
                                             </div>
+                                            <div class="accordion-item"><div class="accordion-header"><a href="<?= Url::toRoute(['site/blog']) ?>" class="accordion-button <?= in_array($action, ['blog', 'blog-detail'], true) ? 'active' : '' ?>">Blogs</a></div></div>
                                             <div class="accordion-item">
                                                 <div class="accordion-header">
                                                     <a href="<?=Url::toRoute(['site/contact']);?>"
@@ -280,8 +290,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         
                         
                         <div class="MenuIcon">
-                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
-                                data-bs-target="#HeaderPOP">
+                            <button type="button" class="btn btn-primary" aria-controls="HeaderPOP" aria-expanded="false" aria-label="Open menu">
                                 <span></span>
                                 <span></span>
                                 <span></span>
@@ -606,14 +615,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 </div>
-<a href="#" class="scrollup">
-    <svg viewBox="0 0 10 37">
-        <path
-            d="M5.478,0.179 L9.802,4.415 C10.066,4.674 10.066,5.093 9.802,5.351 C9.538,5.610 9.110,5.610 8.847,5.351 L5.676,2.245 L5.676,36.337 C5.676,36.702 5.373,36.998 5.000,36.998 C4.627,36.998 4.324,36.702 4.324,36.337 L4.324,2.245 L1.153,5.351 C0.889,5.610 0.462,5.610 0.198,5.351 C0.066,5.222 -0.000,5.052 -0.000,4.883 C-0.000,4.714 0.066,4.545 0.198,4.415 L4.522,0.179 C4.786,-0.080 5.214,-0.080 5.478,0.179 Z">
-        </path>
-    </svg>
-    Top
-</a>
+<a aria-label="Back to top" class="scrollup" href="#" id="scrollup">↑</a>
 
 <?php 
 $popup = \common\models\SliderPopup::find()->where(['status'=> '1'])->orderBy('sort_order ASC')->all();
@@ -745,9 +747,12 @@ $("select").select2({
     dropdownCssClass: "select2--small",
 });
 </script>
-<script async type="text/javascript" src="<?= Yii::$app->homeUrl ?>assets/js/app.js">
+<script defer type="text/javascript" src="<?= Yii::$app->homeUrl ?>assets/js/app.js">
     
 </script>
+<?php if ($isQisHome): ?>
+<script defer src="<?= Html::encode(Yii::$app->homeUrl) ?>assets/js/home.js"></script>
+<?php endif; ?>
  <style>
 		.hide-robot{
 			display:none;
@@ -854,6 +859,7 @@ $("select").select2({
 
 
 
+<?php $this->endBody() ?>
 </body>
 
 </html>
